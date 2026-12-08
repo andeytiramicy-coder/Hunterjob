@@ -170,7 +170,7 @@ async def parse_kwork(page):
 async def parse_telegram(page):
     for ch in TG_CHANNELS:
         try:
-            tg_url = f"https://t.me{ch}"
+            tg_url = f"https://telegram.me{ch}"
             await page.goto(
                 tg_url, wait_until="domcontentloaded", timeout=25000
             )
@@ -200,7 +200,7 @@ async def parse_telegram(page):
                     continue
 
                 job_id = f"tg_{post_id.replace('/', '_')}"
-                link = f"https://t.me{post_id}"
+                link = f"https://telegram.me{post_id}"
                 paste = FREELANCE_PASTE.format(title=title)
 
                 if add_job(
