@@ -48,6 +48,11 @@ TG_CHANNELS = [
     "it_vakansii_tg",
     "freelance_birzha",
     "work_for_it",
+    "forpython",
+    "python_job_offers",
+    "ai_jobs_ru",
+    "neuro_jobs",
+    "python_work",
 ]
 
 CHECK_INTERVAL = 1800
