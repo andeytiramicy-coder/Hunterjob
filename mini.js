@@ -111,12 +111,28 @@ async function skipCurrent() {
     await markAndNext(list[0].id);
 }
 
+let lastHrReply = "";
+
+async function copyHrReply() {
+    const text = lastHrReply || document.getElementById('hr-ans').innerText.replace(/^✅ Скопировано в буфер!\s*/i, '').trim();
+    if (!text) return;
+    await navigator.clipboard.writeText(text);
+    const btn = document.getElementById('hr-copy-btn');
+    if (btn) {
+        const prev = btn.innerText;
+        btn.innerText = '✅ Скопировано!';
+        setTimeout(() => btn.innerText = prev, 1500);
+    }
+}
+
 async function askHrReply() {
     const inp = document.getElementById('hr-q');
     const out = document.getElementById('hr-ans');
+    const copyBtn = document.getElementById('hr-copy-btn');
     const q = inp.value.trim();
     if (!q) return;
     out.innerText = '⏳ Генерирую ответ и копирую в буфер...';
+    if (copyBtn) copyBtn.style.display = 'none';
     try {
         const res = await fetch('/api/hr_reply', {
             method: 'POST',
@@ -124,8 +140,10 @@ async function askHrReply() {
             body: JSON.stringify({ question: q })
         });
         const data = await res.json();
-        await navigator.clipboard.writeText(data.reply);
-        out.innerText = '✅ Скопировано в буфер!\n\n' + data.reply;
+        lastHrReply = data.reply || "";
+        await navigator.clipboard.writeText(lastHrReply);
+        out.innerText = '✅ Скопировано в буфер!\n\n' + lastHrReply;
+        if (copyBtn && lastHrReply) copyBtn.style.display = 'inline-block';
         inp.value = '';
     } catch (e) {
         out.innerText = '⚠️ Ошибка запроса к серверу';
