@@ -65,6 +65,7 @@ Hunterjob/
 ├── config.py
 ├── database.py
 ├── freelance_parsers.py
+├── gigachat_client.py
 ├── index.html
 ├── local_hunter.py
 ├── mini.js
