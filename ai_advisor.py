@@ -1,7 +1,7 @@
 import re
 import urllib.request
 from config import HH_RESUME_PASTE
-from gigachat_client import ask_gigachat, load_gigachat_key, parse_json_reply
+from gigachat_client import ask_gigachat, load_gigachat_key
 
 GITHUB_PROFILE = "https://github.com"
 
@@ -117,8 +117,29 @@ def fetch_clean_text(url: str) -> str:
     raise RuntimeError("Не удалось извлечь текст со страницы")
 
 
+def _parse_structured_reply(raw: str, fallback_pitch: str) -> tuple[str, str, str]:
+    verdict = "✅ ОТКЛИКАТЬСЯ"
+    reason = "Проверено через GigaChat AI"
+    pitch = ""
+
+    m_verdict = re.search(r"VERDICT:\s*(.+)", raw, flags=re.I)
+    if m_verdict:
+        verdict = m_verdict.group(1).strip()
+
+    m_reason = re.search(r"REASON:\s*(.+)", raw, flags=re.I)
+    if m_reason:
+        reason = m_reason.group(1).strip()
+
+    if "PITCH:" in raw:
+        pitch = raw.split("PITCH:", 1)[1].strip()
+    elif "pitch:" in raw:
+        pitch = raw.split("pitch:", 1)[1].strip()
+
+    pitch = re.sub(r"^```[a-zA-Z]*\s*|\s*```$", "", pitch).strip()
+    return verdict, reason, (pitch if len(pitch) > 30 else fallback_pitch)
+
+
 def analyze_job(title: str, url: str, desc: str = "") -> dict:
-    fallback_pitch = build_tailored_pitch(title, desc)
     try:
         page_text = fetch_clean_text(url)
     except Exception as e:
@@ -141,23 +162,26 @@ def analyze_job(title: str, url: str, desc: str = "") -> dict:
         f"Вакансия/Заказ: {title}\nПолный текст со страницы:\n{full_context[:3600]}\n\n"
         "1. Оцени, подходит ли задача (удалёнка, стек Python/API/парсинг/боты/веб/ИИ, без требований Senior/5+ лет).\n"
         "2. Напиши индивидуальное сопроводительное письмо от имени Ивана (5-7 строк): упомяни задачу из текста, приведи релевантные проекты из портфолио, укажи ссылку https://github.com"
-        "Ответь строго в JSON без markdown:\n"
-        '{"verdict": "✅ ОТКЛИКАТЬСЯ" или "❌ ПРОПУСТИТЬ", "reason": "1 короткое предложение почему", "paste": "текст индивидуального отклика"}'
+        "Ответь строго по шаблону (без JSON и без markdown):\n"
+        "VERDICT: ✅ ОТКЛИКАТЬСЯ (или ❌ ПРОПУСТИТЬ)\n"
+        "REASON: 1 короткое предложение почему\n"
+        "PITCH:\n"
+        "текст индивидуального отклика"
     )
 
     try:
         raw_reply = ask_gigachat(prompt, temperature=0.5)
-        parsed = parse_json_reply(raw_reply)
+        verdict, reason, pitch = _parse_structured_reply(raw_reply, smart_fallback)
         return {
-            "verdict": parsed.get("verdict") or "✅ ОТКЛИКАТЬСЯ",
-            "reason": f"[GigaChat AI] {parsed.get('reason', 'Проверено через GigaChat AI')}",
-            "paste": parsed.get("paste") or smart_fallback,
+            "verdict": verdict,
+            "reason": f"[GigaChat AI] {reason}",
+            "paste": pitch,
         }
     except Exception as e:
         print(f"[GigaChat Ошибка]: {e}")
         return {
             "verdict": "⚠️ Ошибка GigaChat (использован шаблон)",
-            "reason": f"[Ошибка API: {str(e)[:110]}]",
+            "reason": f"[Ошибка API: {str(e)[:140]}]",
             "paste": smart_fallback,
         }
 

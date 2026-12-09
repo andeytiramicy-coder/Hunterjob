@@ -1,9 +1,9 @@
 import json
 import os
 from pathlib import Path
-import re
 import ssl
 import time
+import urllib.error
 import urllib.request
 import uuid
 
@@ -58,11 +58,19 @@ def get_gigachat_token(auth_key: str) -> str:
             "Authorization": f"Basic {auth_key}",
         },
     )
-    with urllib.request.urlopen(req, context=ctx, timeout=15) as r:
-        data = json.loads(r.read().decode("utf-8"))
-        _token_cache["token"] = data["access_token"]
-        _token_cache["exp"] = data.get("expires_at", (now + 1700) * 1000) / 1000.0
-        return _token_cache["token"]
+    try:
+        with urllib.request.urlopen(req, context=ctx, timeout=15) as r:
+            body = r.read().decode("utf-8", errors="ignore")
+    except urllib.error.HTTPError as e:
+        err_body = e.read().decode("utf-8", errors="ignore")
+        raise RuntimeError(f"OAuth HTTP {e.code}: {err_body[:150]}")
+
+    if not body.strip():
+        raise RuntimeError("OAuth вернул пустой ответ")
+    data = json.loads(body)
+    _token_cache["token"] = data["access_token"]
+    _token_cache["exp"] = data.get("expires_at", (now + 1700) * 1000) / 1000.0
+    return _token_cache["token"]
 
 
 def ask_gigachat(prompt: str, temperature: float = 0.45) -> str:
@@ -87,14 +95,15 @@ def ask_gigachat(prompt: str, temperature: float = 0.45) -> str:
             "Authorization": f"Bearer {token}",
         },
     )
-    with urllib.request.urlopen(req, context=ctx, timeout=25) as r:
-        res = json.loads(r.read().decode("utf-8"))
-        return res["choices"][0]["message"]["content"].strip()
+    try:
+        with urllib.request.urlopen(req, context=ctx, timeout=25) as r:
+            status = r.status
+            body = r.read().decode("utf-8", errors="ignore")
+    except urllib.error.HTTPError as e:
+        err_body = e.read().decode("utf-8", errors="ignore")
+        raise RuntimeError(f"Chat HTTP {e.code}: {err_body[:150]}")
 
-
-def parse_json_reply(raw: str) -> dict:
-    clean = re.sub(r"^```[a-zA-Z]*\s*|\s*```$", "", raw.strip()).strip()
-    m = re.search(r"\{.*\}", clean, flags=re.S)
-    if m:
-        clean = m.group(0)
-    return json.loads(clean)
+    if not body.strip():
+        raise RuntimeError(f"Пустой ответ сервера (HTTP {status})")
+    res = json.loads(body)
+    return res["choices"][0]["message"]["content"].strip()
