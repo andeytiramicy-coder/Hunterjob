@@ -87,20 +87,67 @@ def _get_gigachat_token(auth_key: str) -> str:
         return _token_cache["token"]
 
 
-def fetch_clean_text(url: str) -> str:
-    req = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": (
-                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+def _extract_main_section(raw_html: str) -> str:
+    patterns = [
+        r'data-qa="vacancy-description"[^>]*>(.*?)</div>',
+        r'class="[^"]*(?:vacancy-description|wants-card__description|b-post__txt|job-description)[^"]*"[^>]*>(.*?)</(?:div|section)>',
+        r"<main[^>]*>(.*?)</main>",
+        r"<article[^>]*>(.*?)</article>",
+    ]
+    for pat in patterns:
+        m = re.search(pat, raw_html, flags=re.S | re.I)
+        if m and len(m.group(1)) > 120:
+            return m.group(1)
+    return raw_html
+
+
+def _fetch_via_playwright(url: str) -> str:
+    try:
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as p:
+            browser = p.chromium.launch(headless=True)
+            page = browser.new_page(
+                user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
             )
-        },
-    )
-    with urllib.request.urlopen(req, timeout=15) as r:
-        raw = r.read().decode("utf-8", errors="ignore")
-    clean = re.sub(r"<script.*?</script>|<style.*?</style>", " ", raw, flags=re.S)
-    clean = re.sub(r"<[^>]+>", " ", clean)
-    return re.sub(r"\s+", " ", clean).strip()[:4500]
+            page.goto(url, wait_until="domcontentloaded", timeout=20000)
+            page.wait_for_timeout(1800)
+            for sel in ("[data-qa='vacancy-description']", ".vacancy-description", ".wants-card__description-text", "main", "body"):
+                loc = page.locator(sel).first
+                if loc.count() > 0:
+                    txt = loc.inner_text().strip()
+                    if len(txt) > 100:
+                        browser.close()
+                        return re.sub(r"\s+", " ", txt)[:4500]
+            browser.close()
+    except Exception:
+        pass
+    return ""
+
+
+def fetch_clean_text(url: str) -> str:
+    try:
+        req = urllib.request.Request(
+            url,
+            headers={
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+                "Accept-Language": "ru-RU,ru;q=0.9,en;q=0.8",
+            },
+        )
+        with urllib.request.urlopen(req, timeout=12) as r:
+            raw = r.read().decode("utf-8", errors="ignore")
+        section = _extract_main_section(raw)
+        clean = re.sub(r"<script.*?</script>|<style.*?</style>", " ", section, flags=re.S | re.I)
+        clean = re.sub(r"<[^>]+>", " ", clean)
+        clean = re.sub(r"\s+", " ", clean).strip()
+        if len(clean) >= 180 and "пожалуйста, включите javascript" not in clean.lower():
+            return clean[:4500]
+    except Exception:
+        pass
+
+    pw_text = _fetch_via_playwright(url)
+    if pw_text:
+        return pw_text
+    raise RuntimeError("Не удалось извлечь текст со страницы (защита от ботов или пустой ответ)")
 
 
 def analyze_job(title: str, url: str, desc: str = "") -> dict:
