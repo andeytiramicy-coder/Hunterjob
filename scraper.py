@@ -223,6 +223,8 @@ async def parse_telegram(page):
                 link = f"{tg_domain}/{contact}" if contact else f"{tg_domain}/{post_id}"
                 badge = f"@{contact} | @{ch}" if contact else f"@{ch}"
                 paste = build_tailored_pitch(title, raw_text)
+                if contact:
+                    paste = f"Контакт заказчика: @{contact}\n" + paste
 
                 if add_job(
                     job_id, "Telegram", title, desc, badge, link, paste
