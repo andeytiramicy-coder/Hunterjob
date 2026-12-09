@@ -10,23 +10,36 @@ import uuid
 _token_cache = {"token": "", "exp": 0.0}
 
 
+def _is_valid_ascii_key(val: str) -> bool:
+    if not val or len(val) < 20:
+        return False
+    try:
+        val.encode("ascii")
+        return True
+    except UnicodeEncodeError:
+        return False
+
+
 def load_gigachat_key() -> str:
-    val = os.environ.get("GIGACHAT_AUTH_KEY", "").strip()
-    if not val:
-        here = Path(__file__).resolve().parent
-        candidates = [here / ".env"] + sorted(here.parent.glob("*/.env"))
-        for p in candidates:
-            if p.exists():
-                for line in p.read_text("utf-8", errors="ignore").splitlines():
-                    s = line.strip()
-                    if s.startswith("GIGACHAT_AUTH_KEY=") and not s.startswith("#"):
-                        val = s.split("=", 1)[1].strip().strip('"').strip("'")
-                        if val:
-                            os.environ["GIGACHAT_AUTH_KEY"] = val
-                            break
-            if val:
-                break
-    return val[6:].strip() if val.lower().startswith("basic ") else val
+    raw = os.environ.get("GIGACHAT_AUTH_KEY", "").strip()
+    clean_env = raw[6:].strip() if raw.lower().startswith("basic ") else raw
+    if _is_valid_ascii_key(clean_env):
+        return clean_env
+
+    here = Path(__file__).resolve().parent
+    candidates = [here / ".env"] + sorted(here.parent.glob("*/.env"))
+    for p in candidates:
+        if not p.exists():
+            continue
+        for line in p.read_text("utf-8", errors="ignore").splitlines():
+            s = line.strip()
+            if s.startswith("GIGACHAT_AUTH_KEY=") and not s.startswith("#"):
+                val = s.split("=", 1)[1].strip().strip('"').strip("'")
+                val = val[6:].strip() if val.lower().startswith("basic ") else val
+                if _is_valid_ascii_key(val):
+                    os.environ["GIGACHAT_AUTH_KEY"] = val
+                    return val
+    return ""
 
 
 def get_gigachat_token(auth_key: str) -> str:
@@ -55,7 +68,7 @@ def get_gigachat_token(auth_key: str) -> str:
 def ask_gigachat(prompt: str, temperature: float = 0.45) -> str:
     auth_key = load_gigachat_key()
     if not auth_key:
-        raise RuntimeError("Не найден GIGACHAT_AUTH_KEY в .env")
+        raise RuntimeError("Не найден рабочий ASCII-ключ GIGACHAT_AUTH_KEY в .env")
 
     token = get_gigachat_token(auth_key)
     ctx = ssl._create_unverified_context()
