@@ -9,16 +9,59 @@ from config import HH_RESUME_PASTE
 
 _token_cache = {"token": "", "exp": 0.0}
 
+GITHUB_PROFILE = "https://github.com"
+
 MY_PORTFOLIO_CONTEXT = """
-Кандидат: Иван (Хабаровск, ищет удалённую работу 5/2 или 6/1).
-Статус: ветеран боевых действий (СВО), группа инвалидности (двойная квота рабочих мест и госсубсидия до 200 000 ₽ для компании).
-Стек и реальные проекты:
-1. Verblume — Fullstack веб-платформа и PWA (Python, Flask, SQLite, JS, GigaChat API, SMTP, XML/FB2/DOCX парсинг, мессенджер с офлайн-очередью).
-2. AI Code Factory — автономная система разработки с веб-панелью, удалённым управлением ПК с iPhone (WinAPI user32/kernel32, PIL), валидацией синтаксиса через AST, дифф-патчами и автопушем в GitHub.
-3. HunterJob — локальный асинхронный парсер и миникарта вакансий (Python, FastAPI, Playwright, SQLite, asyncio/threading).
-4. Игры на Godot 4 (GDScript / базовый C#) — процедурная генерация 3D-чанков (FastNoiseLite, шум Перлина), линейная алгебра (векторы, матрицы, кватернионы, IK, Raycast), воксельная физика, симуляция ИИ.
-Опыт: около 1 года активной практической разработки, профильное высшее IT-образование (в процессе обучения).
+Кандидат: Иван (Хабаровск, удалённая работа 5/2 или 6/1).
+Стек и реальные проекты (GitHub: https://github.com):
+1. wb_stocks_service — асинхронный сервис синхронизации остатков по нескольким складам (FBS) и автоматической привязки кодов маркировки Честного знака (КИЗ / SGTIN) для Wildberries API (Python, httpx/aiohttp, CSV/API интеграции).
+2. HunterJob — локальный асинхронный парсер и миникарта вакансий/заказов с мониторингом HH.ru, Kwork и Telegram (Python, FastAPI, Playwright, SQLite, asyncio).
+3. Verblume — Fullstack веб-платформа и PWA (Python, Flask, SQLite, JS, GigaChat API, SMTP, XML/FB2/DOCX парсинг, мессенджер с офлайн-очередью).
+4. AI Code Factory & Exchange — автономная система разработки с веб-панелью, удалённым управлением ПК с iPhone, валидацией синтаксиса через AST, дифф-патчами и автопушем в GitHub.
+5. my_bot — Telegram-бот на Python с асинхронной обработкой сценариев, БД и ИИ-интеграцией.
+6. Игры на Godot 4 (GDScript / C#) — процедурная генерация 3D-чанков, физика, ИИ.
+Опыт: около 1 года активной коммерческой и пет-разработки на Python, быстрая сборка решений от архитектуры до деплоя.
 """
+
+
+def build_tailored_pitch(title: str, desc: str = "") -> str:
+    text = f"{title} {desc}".lower()
+    cases = []
+    hook = "Заинтересовала ваша задача — специализируюсь на быстрой разработке и внедрении рабочих решений на Python."
+
+    if any(k in text for k in ["wb", "wildberries", "ozon", "маркетплейс", "честный знак", "киз", "sgtin", "остатк", "склад", "1с"]):
+        hook = "Заинтересовала ваша задача по автоматизации работы с маркетплейсами и API — как раз решал аналогичные задачи в продакшене."
+        cases.append("• wb_stocks_service — асинхронный сервис на Python для синхронизации остатков по нескольким складам (FBS) и автоматической привязки кодов маркировки Честного знака (КИЗ) через Wildberries API.")
+
+    if any(k in text for k in ["парс", "скрап", "playwright", "selenium", "bs4", "beautifulsoup", "сбор данных", "мониторинг", "каталог"]):
+        if len(cases) == 0:
+            hook = "Заинтересовала ваша задача по парсингу и сбору данных — имею готовый практический опыт построения устойчивых асинхронных парсеров на Python."
+        cases.append("• HunterJob — асинхронный парсер на Python (Playwright, BeautifulSoup, httpx, SQLite, FastAPI) для регулярного сбора и фильтрации данных с веб-площадок в реальном времени.")
+
+    if any(k in text for k in ["telegram", "телеграм", "бот", "bot", "aiogram", "telebot"]):
+        if len(cases) == 0:
+            hook = "Заинтересовала ваша задача по разработке Telegram-бота — регулярно собираю ботов с интеграцией API, базами данных и ИИ."
+        cases.append("• my_bot — Telegram-бот на Python с асинхронной архитектурой, хранением состояния в БД и подключением внешних API.")
+
+    if any(k in text for k in ["fastapi", "flask", "django", "backend", "бэкенд", "веб", "web", "сайт", "pwa", "ии", "ai", "llm", "gpt", "gigachat", "нейросет"]):
+        if len(cases) == 0:
+            hook = "Заинтересовала ваша задача по backend-разработке и интеграциям — уверенно собираю сервисы на Python (FastAPI/Flask) от архитектуры до деплоя."
+        cases.append("• Verblume — веб-платформа и PWA на Python (Flask, SQLite, JS) с интеграцией ИИ (GigaChat API), парсингом документов и мессенджером.")
+
+    if not cases or any(k in text for k in ["автоматиз", "скрипт", "интеграц", "api", "github", "git"]):
+        if len(cases) < 2:
+            cases.append("• AI Code Factory & Exchange — система автоматизации разработки на Python с AST-валидацией кода, API-интеграциями и автосинхронизацией с GitHub.")
+
+    selected_cases = "\n".join(cases[:2])
+    return (
+        f"Здравствуйте!\n"
+        f"{hook}\n\n"
+        f"Релевантный опыт из моих проектов:\n"
+        f"{selected_cases}\n\n"
+        f"Исходный код и другие проекты на GitHub: {GITHUB_PROFILE}\n"
+        f"Готов оперативно обсудить детали задачи или выполнить небольшое тестовое задание.\n\n"
+        f"С уважением, Иван (Telegram: @aoriastra)"
+    )
 
 
 def _get_gigachat_token(auth_key: str) -> str:
@@ -60,26 +103,47 @@ def fetch_clean_text(url: str) -> str:
     return re.sub(r"\s+", " ", clean).strip()[:4500]
 
 
-def analyze_job(title: str, url: str) -> dict:
+def analyze_job(title: str, url: str, desc: str = "") -> dict:
     raw_key = os.environ.get("GIGACHAT_AUTH_KEY", "").strip()
     auth_key = raw_key[6:].strip() if raw_key.lower().startswith("basic ") else raw_key
+    fallback_pitch = build_tailored_pitch(title, desc)
 
     try:
         page_text = fetch_clean_text(url)
     except Exception as e:
-        return {"verdict": "⚠️ Не удалось скачать текст", "reason": str(e)[:120], "paste": HH_RESUME_PASTE}
+        return {
+            "verdict": "⚠️ Текст не скачан (отклик собран по заголовку)",
+            "reason": str(e)[:120],
+            "paste": fallback_pitch,
+        }
+
+    full_context = f"{desc}\n{page_text}".strip()
+    smart_fallback = build_tailored_pitch(title, full_context)
 
     if not auth_key:
         low = page_text.lower()
         if "на месте работодателя" in low and "удалённо" not in low and "удаленно" not in low:
-            return {"verdict": "❌ ПРОПУСТИТЬ (Только офис)", "reason": "Требуется работа в офисе без удалёнки.", "paste": HH_RESUME_PASTE}
-        return {"verdict": "✅ МОЖНО ОТКЛИКАТЬСЯ", "reason": "Удалённый формат доступен, паста готова.", "paste": HH_RESUME_PASTE}
+            return {
+                "verdict": "❌ ПРОПУСТИТЬ (Только офис)",
+                "reason": "Требуется работа в офисе без удалёнки.",
+                "paste": smart_fallback,
+            }
+        return {
+            "verdict": "✅ МОЖНО ОТКЛИКАТЬСЯ",
+            "reason": "Подобран персональный отклик под стек вакансии.",
+            "paste": smart_fallback,
+        }
 
     prompt = (
-        "Ты карьерный ассистент Python/AI-разработчика Ивана (Хабаровск, ищет ТОЛЬКО удалёнку, стек: Python, FastAPI, Flask, Telegram-боты, парсеры, AI-интеграции, Godot 4, уровень Junior / 1 год практики).\n"
-        f"Вакансия: {title}\nТекст страницы:\n{page_text}\n\n"
+        "Ты карьерный ассистент Python/AI-разработчика Ивана (Хабаровск, ищет ТОЛЬКО удалёнку, уровень Junior+ / 1 год практики).\n"
+        f"{MY_PORTFOLIO_CONTEXT}\n\n"
+        f"Вакансия: {title}\nОписание:\n{full_context[:3500]}\n\n"
+        "1. Оцени, подходит ли вакансия (удалёнка/РФ, адекватный стек Python/API/парсинг/боты/веб, без требования Senior/5+ лет и без чистого 1С/PHP/Java).\n"
+        "2. Напиши короткое, живое, индивидуальное сопроводительное письмо от имени Ивана (5-7 строк) строго под задачи этой вакансии: "
+        "начни с того, как Иван уже решал похожую задачу, приведи 1-2 самых подходящих проекта из списка выше (wb_stocks_service, HunterJob, Verblume, AI Code Factory, my_bot), "
+        "укажи ссылку https://github.com и предложи показать код или сделать тестовое. Без воды и шаблонных фраз.\n"
         "Ответь строго в JSON без markdown:\n"
-        '{"verdict": "✅ ОТКЛИКАТЬСЯ" или "❌ ПРОПУСТИТЬ", "reason": "1-2 коротких предложения почему (учитывай удалёнку и стек)"}'
+        '{"verdict": "✅ ОТКЛИКАТЬСЯ" или "❌ ПРОПУСТИТЬ", "reason": "1 короткое предложение почему", "paste": "текст индивидуального отклика"}'
     )
 
     try:
@@ -88,7 +152,7 @@ def analyze_job(title: str, url: str) -> dict:
         payload = json.dumps({
             "model": "GigaChat",
             "messages": [{"role": "user", "content": prompt}],
-            "temperature": 0.3,
+            "temperature": 0.4,
         }).encode("utf-8")
         req = urllib.request.Request(
             "https://" + "gigachat.devices.sberbank.ru" + "/api/v1/chat/completions",
@@ -106,10 +170,14 @@ def analyze_job(title: str, url: str) -> dict:
             return {
                 "verdict": parsed.get("verdict", "✅ ПРОВЕРЕНО"),
                 "reason": parsed.get("reason", ""),
-                "paste": HH_RESUME_PASTE,
+                "paste": parsed.get("paste") or smart_fallback,
             }
     except Exception as e:
-        return {"verdict": "⚠️ Ошибка AI", "reason": str(e)[:120], "paste": HH_RESUME_PASTE}
+        return {
+            "verdict": "⚠️ AI недоступен (использован умный шаблон)",
+            "reason": str(e)[:120],
+            "paste": smart_fallback,
+        }
 
 
 def generate_hr_reply(question: str) -> dict:

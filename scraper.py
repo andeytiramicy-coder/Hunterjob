@@ -1,6 +1,7 @@
 import asyncio
 import re
 from urllib.parse import quote
+from ai_advisor import build_tailored_pitch
 from config import (
     CHECK_INTERVAL,
     FREELANCE_PASTE,
@@ -100,6 +101,7 @@ async def parse_hh(page):
                         continue
 
                     link = href if href.startswith("http") else f"{hh_domain}{href}"
+                    tailored = build_tailored_pitch(title, desc)
                     if add_job(
                         f"hh_{m.group(1)}",
                         "HH.ru",
@@ -107,10 +109,10 @@ async def parse_hh(page):
                         desc,
                         salary,
                         link,
-                        HH_RESUME_PASTE,
+                        tailored,
                     ):
                         print(f"[HH] Подходящая: {title}")
-                        send_toast("HH.ru", title, salary, link, HH_RESUME_PASTE)
+                        send_toast("HH.ru", title, salary, link, tailored)
                         await asyncio.sleep(0.5)
             except Exception as e:
                 print(f"[HH Ошибка | {raw_q}]: {e}")
@@ -162,7 +164,7 @@ async def parse_kwork(page):
             )
 
             link = href if href.startswith("http") else f"{kw_domain}{href}"
-            paste = FREELANCE_PASTE.format(title=title)
+            paste = build_tailored_pitch(title, desc)
             if add_job(
                 f"kw_{m.group(1)}", "Kwork", title, desc, price, link, paste
             ):
@@ -173,17 +175,28 @@ async def parse_kwork(page):
         print(f"[Kwork Ошибка]: {e}")
 
 
+def extract_tg_contact(raw_text: str, channel: str) -> str:
+    ignore = {channel.lower(), "bot", "admin", "support", "manager"}
+    for m in re.finditer(r"@([a-zA-Z][a-zA-Z0-9_]{3,31})", raw_text):
+        uname = m.group(1)
+        low = uname.lower()
+        if low not in ignore and not low.endswith("bot"):
+            return uname
+    return ""
+
+
 async def parse_telegram(page):
+    tg_domain = "https://" + "t.me"
     for ch in TG_CHANNELS:
         try:
-            tg_url = f"https://telegram.me{ch}"
+            tg_url = f"{tg_domain}/s/{ch}"
             await page.goto(
                 tg_url, wait_until="domcontentloaded", timeout=25000
             )
             await page.wait_for_timeout(2000)
 
             posts = await page.locator(".tgme_widget_message").all()
-            for post in posts[-12:]:
+            for post in posts[-15:]:
                 post_id = await post.get_attribute("data-post") or ""
                 if not post_id:
                     continue
@@ -202,18 +215,20 @@ async def parse_telegram(page):
                 title = lines[0][:90] if lines else f"Пост из @{ch}"
                 desc = "\n".join(lines[1:])[:360]
 
-                if not is_relevant(title, raw_text):
+                if not is_relevant(raw_text[:160], raw_text):
                     continue
 
+                contact = extract_tg_contact(raw_text, ch)
                 job_id = f"tg_{post_id.replace('/', '_')}"
-                link = f"https://telegram.me{post_id}"
-                paste = FREELANCE_PASTE.format(title=title)
+                link = f"{tg_domain}/{contact}" if contact else f"{tg_domain}/{post_id}"
+                badge = f"@{contact} | @{ch}" if contact else f"@{ch}"
+                paste = build_tailored_pitch(title, raw_text)
 
                 if add_job(
-                    job_id, "Telegram", title, desc, f"@{ch}", link, paste
+                    job_id, "Telegram", title, desc, badge, link, paste
                 ):
-                    print(f"[TG] Новый заказ из @{ch}: {title}")
-                    send_toast("Telegram", title, f"@{ch}", link, paste)
+                    print(f"[TG] Новый заказ ({badge}): {title}")
+                    send_toast("Telegram", title, badge, link, paste)
                     await asyncio.sleep(1)
         except Exception as e:
             print(f"[TG @{ch} Ошибка]: {e}")

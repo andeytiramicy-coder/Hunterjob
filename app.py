@@ -49,7 +49,11 @@ async def api_done(job_id: str):
 
 @app.post("/api/analyze")
 async def api_analyze(payload: dict):
-    return analyze_job(payload.get("title", ""), payload.get("link", ""))
+    return analyze_job(
+        payload.get("title", ""),
+        payload.get("link", ""),
+        payload.get("desc", ""),
+    )
 
 
 @app.post("/api/hr_reply")

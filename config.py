@@ -62,17 +62,18 @@ STOP_WORDS = [
 ]
 
 TG_CHANNELS = [
-    "freelance_python",
     "python_jobs",
-    "remote_it_jobs",
-    "it_vakansii_tg",
-    "freelance_birzha",
-    "work_for_it",
     "forpython",
-    "python_job_offers",
+    "pythonrabota",
+    "jun_jobs",
+    "remote_it_jobs",
+    "theyseeku",
+    "freelance_python",
+    "work_python",
+    "bot_devs_jobs",
+    "freelance_parser",
     "ai_jobs_ru",
     "neuro_jobs",
-    "python_work",
 ]
 
 CHECK_INTERVAL = 1800
