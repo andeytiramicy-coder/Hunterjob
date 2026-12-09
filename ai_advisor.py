@@ -1,7 +1,7 @@
 import re
 import urllib.request
 from config import HH_RESUME_PASTE
-from gigachat_client import ask_gigachat, load_gigachat_key
+from gigachat_client import ask_ai
 
 GITHUB_PROFILE = "https://github.com"
 
@@ -149,13 +149,6 @@ def analyze_job(title: str, url: str, desc: str = "") -> dict:
     full_context = f"{desc}\n{page_text}".strip()
     smart_fallback = build_tailored_pitch(title, full_context)
 
-    if not load_gigachat_key():
-        return {
-            "verdict": "✅ МОЖНО ОТКЛИКАТЬСЯ",
-            "reason": "[Шаблон — нет GIGACHAT_AUTH_KEY в .env] Текст собран по описанию.",
-            "paste": smart_fallback,
-        }
-
     prompt = (
         "Ты карьерный ассистент Python/AI-разработчика Ивана (Хабаровск, удалёнка, Junior+ / 1 год практики).\n"
         f"{MY_PORTFOLIO_CONTEXT}\n\n"
@@ -170,25 +163,23 @@ def analyze_job(title: str, url: str, desc: str = "") -> dict:
     )
 
     try:
-        raw_reply = ask_gigachat(prompt, temperature=0.5)
+        raw_reply, engine_label = ask_ai(prompt, temperature=0.5)
         verdict, reason, pitch = _parse_structured_reply(raw_reply, smart_fallback)
         return {
             "verdict": verdict,
-            "reason": f"[GigaChat AI] {reason}",
+            "reason": f"[{engine_label}] {reason}",
             "paste": pitch,
         }
     except Exception as e:
-        print(f"[GigaChat Ошибка]: {e}")
+        print(f"[AI Ошибка]: {e}")
         return {
-            "verdict": "⚠️ Ошибка GigaChat (использован шаблон)",
-            "reason": f"[Ошибка API: {str(e)[:140]}]",
+            "verdict": "⚠️ Использован шаблон (проверь Ollama)",
+            "reason": f"[{str(e)[:140]}]",
             "paste": smart_fallback,
         }
 
 
 def generate_hr_reply(question: str) -> dict:
-    if not load_gigachat_key():
-        return {"reply": HH_RESUME_PASTE}
     prompt = (
         "Ты отвечаешь на вопрос HR-бота на HH.ru от имени кандидата Ивана (Python/AI разработчик, Хабаровск, 1 год практики).\n"
         f"{MY_PORTFOLIO_CONTEXT}\n\n"
@@ -196,7 +187,8 @@ def generate_hr_reply(question: str) -> dict:
         "Ответь кратко и по делу (3-5 предложений), опираясь на реальные проекты Ивана."
     )
     try:
-        return {"reply": ask_gigachat(prompt, temperature=0.4)}
+        reply, _ = ask_ai(prompt, temperature=0.4)
+        return {"reply": reply}
     except Exception as e:
-        print(f"[GigaChat HR Ошибка]: {e}")
+        print(f"[AI HR Ошибка]: {e}")
         return {"reply": HH_RESUME_PASTE}

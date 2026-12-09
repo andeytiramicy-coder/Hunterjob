@@ -8,6 +8,7 @@ import urllib.request
 import uuid
 
 _token_cache = {"token": "", "exp": 0.0}
+OLLAMA_BASE = "http://127.0.0.1:11434"
 BROWSER_UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
     "AppleWebKit/537.36 (KHTML, like Gecko) "
@@ -47,6 +48,51 @@ def load_gigachat_key() -> str:
     return ""
 
 
+def get_ollama_model() -> str:
+    preferred = os.environ.get("OLLAMA_MODEL", "").strip()
+    try:
+        req = urllib.request.Request(f"{OLLAMA_BASE}/api/tags")
+        with urllib.request.urlopen(req, timeout=2) as r:
+            data = json.loads(r.read().decode("utf-8", errors="ignore"))
+        models = [m.get("name", "") for m in data.get("models", []) if m.get("name")]
+        if not models:
+            return ""
+        if preferred and preferred in models:
+            return preferred
+        for kw in ("qwen2.5", "qwen", "llama", "gemma", "mistral", "deepseek"):
+            for m in models:
+                if kw in m.lower() and "embed" not in m.lower():
+                    return m
+        return models[0]
+    except Exception:
+        return ""
+
+
+def ask_ollama(prompt: str, temperature: float = 0.45) -> tuple[str, str]:
+    model = get_ollama_model()
+    if not model:
+        raise RuntimeError("Локальная Ollama не запущена или нет моделей")
+
+    payload = json.dumps({
+        "model": model,
+        "messages": [{"role": "user", "content": prompt}],
+        "stream": False,
+        "options": {"temperature": temperature, "num_ctx": 8192},
+    }).encode("utf-8")
+
+    req = urllib.request.Request(
+        f"{OLLAMA_BASE}/api/chat",
+        data=payload,
+        headers={"Content-Type": "application/json"},
+    )
+    with urllib.request.urlopen(req, timeout=60) as r:
+        data = json.loads(r.read().decode("utf-8", errors="ignore"))
+    reply = (data.get("message", {}).get("content") or "").strip()
+    if not reply:
+        raise RuntimeError(f"Ollama ({model}) вернула пустой ответ")
+    return reply, f"Ollama: {model}"
+
+
 def get_gigachat_token(auth_key: str) -> str:
     now = time.time()
     if _token_cache["token"] and now < _token_cache["exp"] - 60:
@@ -69,22 +115,29 @@ def get_gigachat_token(auth_key: str) -> str:
             body = r.read().decode("utf-8", errors="ignore")
     except urllib.error.HTTPError as e:
         err_body = e.read().decode("utf-8", errors="ignore")
-        raise RuntimeError(f"OAuth HTTP {e.code}: {err_body[:150]}")
+        raise RuntimeError(f"OAuth HTTP {e.code}: {err_body[:120]}")
 
-    if not body.strip():
-        raise RuntimeError("OAuth вернул пустой ответ")
-    if body.lstrip().startswith("<"):
-        raise RuntimeError("WAF Сбербанка заблокировал OAuth-запрос (HTML вместо JSON)")
+    if not body.strip() or body.lstrip().startswith("<"):
+        raise RuntimeError("WAF Сбербанка заблокировал OAuth-запрос")
     data = json.loads(body)
     _token_cache["token"] = data["access_token"]
     _token_cache["exp"] = data.get("expires_at", (now + 1700) * 1000) / 1000.0
     return _token_cache["token"]
 
 
-def ask_gigachat(prompt: str, temperature: float = 0.45) -> str:
+def ask_ai(prompt: str, temperature: float = 0.45) -> tuple[str, str]:
+    ollama_err = ""
+    if get_ollama_model():
+        try:
+            return ask_ollama(prompt, temperature=temperature)
+        except Exception as e:
+            ollama_err = str(e)
+
     auth_key = load_gigachat_key()
     if not auth_key:
-        raise RuntimeError("Не найден рабочий ASCII-ключ GIGACHAT_AUTH_KEY в .env")
+        if ollama_err:
+            raise RuntimeError(f"Ollama ошибка: {ollama_err}")
+        raise RuntimeError("Запусти Ollama на ПК (или добавь GIGACHAT_AUTH_KEY)")
 
     token = get_gigachat_token(auth_key)
     ctx = ssl._create_unverified_context()
@@ -104,17 +157,14 @@ def ask_gigachat(prompt: str, temperature: float = 0.45) -> str:
             "Authorization": f"Bearer {token}",
         },
     )
-    try:
-        with urllib.request.urlopen(req, context=ctx, timeout=25) as r:
-            status = r.status
-            body = r.read().decode("utf-8", errors="ignore")
-    except urllib.error.HTTPError as e:
-        err_body = e.read().decode("utf-8", errors="ignore")
-        raise RuntimeError(f"Chat HTTP {e.code}: {err_body[:150]}")
-
-    if not body.strip():
-        raise RuntimeError(f"Пустой ответ сервера (HTTP {status})")
-    if body.lstrip().startswith("<"):
-        raise RuntimeError("WAF заблокировал запрос к GigaChat API (HTML вместо JSON)")
+    with urllib.request.urlopen(req, context=ctx, timeout=25) as r:
+        body = r.read().decode("utf-8", errors="ignore")
+    if not body.strip() or body.lstrip().startswith("<"):
+        raise RuntimeError("WAF заблокировал GigaChat API")
     res = json.loads(body)
-    return res["choices"][0]["message"]["content"].strip()
+    return res["choices"][0]["message"]["content"].strip(), "GigaChat AI"
+
+
+def ask_gigachat(prompt: str, temperature: float = 0.45) -> str:
+    text, _ = ask_ai(prompt, temperature=temperature)
+    return text
