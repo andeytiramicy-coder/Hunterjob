@@ -1,8 +1,28 @@
+SEARCH_QUERIES = [
+    "Python разработчик",
+    "Junior Python",
+    "парсинг данных",
+    "Wildberries API",
+    "Ozon API",
+    "Telegram бот Python",
+    "автоматизация Python",
+    "интеграция API",
+    "FastAPI",
+]
+
 KEYWORDS = [
     "python",
     "telegram",
     "бот",
     "парсер",
+    "парсинг",
+    "wildberries",
+    "ozon",
+    "api",
+    "fastapi",
+    "flask",
+    "автоматизация",
+    "интеграция",
     "godot",
     "c#",
     "разработчик",

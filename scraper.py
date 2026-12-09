@@ -37,78 +37,84 @@ def send_toast(source: str, title: str, price: str, link: str, paste: str):
 
 
 async def parse_hh(page):
-    try:
-        query = quote("Python OR Telegram OR Godot OR C# OR AI OR парсер")
-        hh_domain = "https://" + "hh.ru"
-        hh_url = (
-            f"{hh_domain}/search/vacancy?text={query}"
-            "&search_field=name&professional_role=96"
-            "&experience=noExperience&experience=between1And3"
-            "&schedule=remote"
-            "&order_by=publication_time"
-        )
-        await page.goto(hh_url, wait_until="domcontentloaded", timeout=30000)
-        await page.wait_for_timeout(3000)
+    from config import SEARCH_QUERIES
+    hh_domain = "https://" + "hh.ru"
+    for raw_q in SEARCH_QUERIES:
+        query = quote(raw_q)
+        for page_idx in range(3):
+            try:
+                hh_url = (
+                    f"{hh_domain}/search/vacancy?text={query}"
+                    "&area=113&schedule=remote"
+                    "&experience=noExperience&experience=between1And3"
+                    f"&items_on_page=100&page={page_idx}"
+                    "&order_by=publication_time"
+                )
+                await page.goto(hh_url, wait_until="domcontentloaded", timeout=30000)
+                await page.wait_for_timeout(2500)
 
-        cards = await page.locator("[data-qa='vacancy-serp__vacancy']").all()
-        print(f"[HH] Найдено удалённых карточек: {len(cards)}")
+                cards = await page.locator("[data-qa='vacancy-serp__vacancy']").all()
+                print(f"[HH | {raw_q} | стр.{page_idx + 1}] Найдено карточек: {len(cards)}")
+                if not cards:
+                    break
 
-        for card in cards:
-            link_el = card.locator("a[data-qa='serp-item__title']").first
-            if await link_el.count() == 0:
-                continue
+                for card in cards:
+                    link_el = card.locator("a[data-qa='serp-item__title']").first
+                    if await link_el.count() == 0:
+                        continue
 
-            href = (await link_el.get_attribute("href") or "").split("?")[0]
-            m = re.search(r"/vacancy/(\d+)", href)
-            if not m:
-                continue
+                    href = (await link_el.get_attribute("href") or "").split("?")[0]
+                    m = re.search(r"/vacancy/(\d+)", href)
+                    if not m:
+                        continue
 
-            title = (await link_el.inner_text()).strip()
-            sal_el = card.locator(
-                "[data-qa='vacancy-serp__vacancy-compensation']"
-            ).first
-            salary = (
-                (await sal_el.inner_text()).strip()
-                if await sal_el.count() > 0
-                else "ЗП не указана"
-            )
+                    title = (await link_el.inner_text()).strip()
+                    sal_el = card.locator(
+                        "[data-qa='vacancy-serp__vacancy-compensation']"
+                    ).first
+                    salary = (
+                        (await sal_el.inner_text()).strip()
+                        if await sal_el.count() > 0
+                        else "ЗП не указана"
+                    )
 
-            resp_el = card.locator(
-                "[data-qa='vacancy-serp__vacancy_snippet_responsibility']"
-            ).first
-            req_el = card.locator(
-                "[data-qa='vacancy-serp__vacancy_snippet_requirement']"
-            ).first
-            resp = (
-                (await resp_el.inner_text()).strip()
-                if await resp_el.count() > 0
-                else ""
-            )
-            req = (
-                (await req_el.inner_text()).strip()
-                if await req_el.count() > 0
-                else ""
-            )
-            desc = "\n".join(filter(None, [resp, req]))
+                    resp_el = card.locator(
+                        "[data-qa='vacancy-serp__vacancy_snippet_responsibility']"
+                    ).first
+                    req_el = card.locator(
+                        "[data-qa='vacancy-serp__vacancy_snippet_requirement']"
+                    ).first
+                    resp = (
+                        (await resp_el.inner_text()).strip()
+                        if await resp_el.count() > 0
+                        else ""
+                    )
+                    req = (
+                        (await req_el.inner_text()).strip()
+                        if await req_el.count() > 0
+                        else ""
+                    )
+                    desc = "\n".join(filter(None, [resp, req]))
 
-            if not is_relevant(title, desc):
-                continue
+                    if not is_relevant(title, desc):
+                        continue
 
-            link = href if href.startswith("http") else f"{hh_domain}{href}"
-            if add_job(
-                f"hh_{m.group(1)}",
-                "HH.ru",
-                title,
-                desc,
-                salary,
-                link,
-                HH_RESUME_PASTE,
-            ):
-                print(f"[HH] Подходящая: {title}")
-                send_toast("HH.ru", title, salary, link, HH_RESUME_PASTE)
-                await asyncio.sleep(1)
-    except Exception as e:
-        print(f"[HH Ошибка]: {e}")
+                    link = href if href.startswith("http") else f"{hh_domain}{href}"
+                    if add_job(
+                        f"hh_{m.group(1)}",
+                        "HH.ru",
+                        title,
+                        desc,
+                        salary,
+                        link,
+                        HH_RESUME_PASTE,
+                    ):
+                        print(f"[HH] Подходящая: {title}")
+                        send_toast("HH.ru", title, salary, link, HH_RESUME_PASTE)
+                        await asyncio.sleep(0.5)
+            except Exception as e:
+                print(f"[HH Ошибка | {raw_q}]: {e}")
+                break
 
 
 async def parse_kwork(page):

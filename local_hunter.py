@@ -77,9 +77,8 @@ def notify_windows(source: str, title: str, price: str, link: str):
 
 # === ПРОВЕРКА HH.RU (через обычную выдачу поиска) ===
 async def check_hh(client: httpx.AsyncClient):
-    query = " OR ".join(KEYWORDS)
+    from config import SEARCH_QUERIES
     url = "https://hh.ru"
-    params = {"text": query, "order_by": "publication_time", "items_on_page": 20}
     headers = {
         "User-Agent": (
             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
@@ -87,41 +86,55 @@ async def check_hh(client: httpx.AsyncClient):
         ),
         "Accept-Language": "ru-RU,ru;q=0.9",
     }
-    try:
-        resp = await client.get(
-            url, params=params, headers=headers, follow_redirects=True, timeout=15
-        )
-        if resp.status_code != 200:
-            print(f"[HH] Статус: {resp.status_code}")
-            return
+    for query in SEARCH_QUERIES:
+        for page_idx in range(3):
+            params = {
+                "text": query,
+                "area": 113,
+                "schedule": "remote",
+                "experience": ["noExperience", "between1And3"],
+                "order_by": "publication_time",
+                "items_on_page": 100,
+                "page": page_idx,
+            }
+            try:
+                resp = await client.get(
+                    url, params=params, headers=headers, follow_redirects=True, timeout=15
+                )
+                if resp.status_code != 200:
+                    print(f"[HH | {query}] Статус: {resp.status_code}")
+                    break
 
-        soup = BeautifulSoup(resp.text, "html.parser")
-        links = soup.select("a[data-qa='serp-item__title']")
-        print(f"[HH] Найдено карточек на странице: {len(links)}")
+                soup = BeautifulSoup(resp.text, "html.parser")
+                links = soup.select("a[data-qa='serp-item__title']")
+                print(f"[HH | {query} | стр.{page_idx + 1}] Найдено карточек: {len(links)}")
+                if not links:
+                    break
 
-        for a in links:
-            href = a.get("href", "").split("?")[0]
-            vac_id_match = re.search(r"/vacancy/(\d+)", href)
-            if not vac_id_match:
-                continue
-            job_id = f"hh_{vac_id_match.group(1)}"
-            if not is_new(job_id):
-                continue
+                for a in links:
+                    href = a.get("href", "").split("?")[0]
+                    vac_id_match = re.search(r"/vacancy/(\d+)", href)
+                    if not vac_id_match:
+                        continue
+                    job_id = f"hh_{vac_id_match.group(1)}"
+                    if not is_new(job_id):
+                        continue
 
-            title = a.get_text(strip=True)
-            card = a.find_parent(attrs={"data-qa": "vacancy-serp__vacancy"})
-            sal_tag = (
-                card.select_one("[data-qa='vacancy-serp__vacancy-compensation']")
-                if card
-                else None
-            )
-            salary = sal_tag.get_text(" ", strip=True) if sal_tag else "ЗП не указана"
+                    title = a.get_text(strip=True)
+                    card = a.find_parent(attrs={"data-qa": "vacancy-serp__vacancy"})
+                    sal_tag = (
+                        card.select_one("[data-qa='vacancy-serp__vacancy-compensation']")
+                        if card
+                        else None
+                    )
+                    salary = sal_tag.get_text(" ", strip=True) if sal_tag else "ЗП не указана"
 
-            print(f"[HH] Новая вакансия: {title}")
-            notify_windows("HH.ru", title, salary, href)
-            await asyncio.sleep(2)
-    except Exception as e:
-        print(f"Ошибка HH: {e}")
+                    print(f"[HH] Новая вакансия: {title}")
+                    notify_windows("HH.ru", title, salary, href)
+                    await asyncio.sleep(0.5)
+            except Exception as e:
+                print(f"Ошибка HH ({query}): {e}")
+                break
 
 
 # === ПРОВЕРКА KWORK (через прямой AJAX-запрос биржи) ===
