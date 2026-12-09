@@ -8,6 +8,11 @@ import urllib.request
 import uuid
 
 _token_cache = {"token": "", "exp": 0.0}
+BROWSER_UA = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) "
+    "Chrome/131.0.0.0 Safari/537.36"
+)
 
 
 def _is_valid_ascii_key(val: str) -> bool:
@@ -54,6 +59,7 @@ def get_gigachat_token(auth_key: str) -> str:
         headers={
             "Content-Type": "application/x-www-form-urlencoded",
             "Accept": "application/json",
+            "User-Agent": BROWSER_UA,
             "RqUID": str(uuid.uuid4()),
             "Authorization": f"Basic {auth_key}",
         },
@@ -67,6 +73,8 @@ def get_gigachat_token(auth_key: str) -> str:
 
     if not body.strip():
         raise RuntimeError("OAuth вернул пустой ответ")
+    if body.lstrip().startswith("<"):
+        raise RuntimeError("WAF Сбербанка заблокировал OAuth-запрос (HTML вместо JSON)")
     data = json.loads(body)
     _token_cache["token"] = data["access_token"]
     _token_cache["exp"] = data.get("expires_at", (now + 1700) * 1000) / 1000.0
@@ -92,6 +100,7 @@ def ask_gigachat(prompt: str, temperature: float = 0.45) -> str:
         headers={
             "Content-Type": "application/json",
             "Accept": "application/json",
+            "User-Agent": BROWSER_UA,
             "Authorization": f"Bearer {token}",
         },
     )
@@ -105,5 +114,7 @@ def ask_gigachat(prompt: str, temperature: float = 0.45) -> str:
 
     if not body.strip():
         raise RuntimeError(f"Пустой ответ сервера (HTTP {status})")
+    if body.lstrip().startswith("<"):
+        raise RuntimeError("WAF заблокировал запрос к GigaChat API (HTML вместо JSON)")
     res = json.loads(body)
     return res["choices"][0]["message"]["content"].strip()
