@@ -176,7 +176,7 @@ async def run_cycle():
             await browser.close()
 
 
-async def main_loop():
+async def parser_loop():
     while True:
         print("=== Старт параллельного цикла сканирования HunterJob ===")
         try:
@@ -187,5 +187,8 @@ async def main_loop():
         await asyncio.sleep(CHECK_INTERVAL)
 
 
+main_loop = parser_loop
+
+
 if __name__ == "__main__":
-    asyncio.run(main_loop())
+    asyncio.run(parser_loop())

@@ -6,7 +6,7 @@ from config import HH_RESUME_PASTE
 from database import get_all_jobs, mark_done
 from fastapi import FastAPI
 from fastapi.responses import HTMLResponse, Response
-from scraper import parser_loop
+from scraper import main_loop as parser_loop
 import uvicorn
 
 BASE_DIR = Path(__file__).parent
