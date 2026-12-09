@@ -64,6 +64,7 @@ Hunterjob/
 ├── app.py
 ├── config.py
 ├── database.py
+├── freelance_parsers.py
 ├── index.html
 ├── local_hunter.py
 ├── mini.js
