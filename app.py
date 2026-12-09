@@ -49,7 +49,8 @@ async def api_done(job_id: str):
 
 @app.post("/api/analyze")
 async def api_analyze(payload: dict):
-    return analyze_job(
+    return await asyncio.to_thread(
+        analyze_job,
         payload.get("title", ""),
         payload.get("link", ""),
         payload.get("desc", ""),
@@ -58,7 +59,10 @@ async def api_analyze(payload: dict):
 
 @app.post("/api/hr_reply")
 async def api_hr_reply(payload: dict):
-    return generate_hr_reply(payload.get("question", ""))
+    return await asyncio.to_thread(
+        generate_hr_reply,
+        payload.get("question", ""),
+    )
 
 
 if __name__ == "__main__":

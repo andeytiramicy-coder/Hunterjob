@@ -9,11 +9,11 @@ from config import HH_RESUME_PASTE
 
 _token_cache = {"token": "", "exp": 0.0}
 
-GITHUB_PROFILE = "https://github.com"
+GITHUB_PROFILE = "https://github.com/andeytiramicy-coder"
 
 MY_PORTFOLIO_CONTEXT = """
 Кандидат: Иван (Хабаровск, удалённая работа 5/2 или 6/1).
-Стек и реальные проекты (GitHub: https://github.com):
+Стек и реальные проекты (GitHub: https://github.com/andeytiramicy-coder):
 1. wb_stocks_service — асинхронный сервис синхронизации остатков по нескольким складам (FBS) и автоматической привязки кодов маркировки Честного знака (КИЗ / SGTIN) для Wildberries API (Python, httpx/aiohttp, CSV/API интеграции).
 2. HunterJob — локальный асинхронный парсер и миникарта вакансий/заказов с мониторингом HH.ru, Kwork и Telegram (Python, FastAPI, Playwright, SQLite, asyncio).
 3. Verblume — Fullstack веб-платформа и PWA (Python, Flask, SQLite, JS, GigaChat API, SMTP, XML/FB2/DOCX парсинг, мессенджер с офлайн-очередью).
