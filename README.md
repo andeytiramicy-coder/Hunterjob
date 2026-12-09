@@ -55,3 +55,19 @@ python app.py
 ```
 
 При запуске автоматически стартует фоновый парсер `parser_loop()`, наполняющий очередь свежими вакансиями.
+
+## 📂 Архитектура проекта
+
+```text
+Hunterjob/
+├── ai_advisor.py
+├── app.py
+├── config.py
+├── database.py
+├── index.html
+├── local_hunter.py
+├── mini.js
+├── README.md
+├── README_HUNTER.md
+└── scraper.py
+```
