@@ -12,7 +12,7 @@ async function loadData() {
 }
 
 function updateCounts() {
-    ['HH.ru', 'Kwork', 'Telegram'].forEach(src => {
+    ['HH.ru', 'Kwork', 'Habr', 'Telegram'].forEach(src => {
         const el = document.getElementById('cnt-' + src);
         if (el) el.innerText = allJobs.filter(j => j.source === src).length;
     });

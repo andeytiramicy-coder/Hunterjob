@@ -236,6 +236,109 @@ async def parse_telegram(page):
             print(f"[TG @{ch} Ошибка]: {e}")
 
 
+async def parse_habr_freelance(page):
+    try:
+        hf_domain = "https://" + "https://habr.com"
+        await page.goto(
+            f"{hf_domain}/tasks?categories=development_backend,development_bots,development_parsers,development_scripts,development_other",
+            wait_until="domcontentloaded",
+            timeout=30000,
+        )
+        await page.wait_for_timeout(3000)
+
+        cards = await page.locator("article.task, .content-list__item").all()
+        print(f"[Habr Freelance] Найдено задач: {len(cards)}")
+
+        for card in cards:
+            link_el = card.locator(".task__title a, a[href*='/tasks/']").first
+            if await link_el.count() == 0:
+                continue
+
+            href = (await link_el.get_attribute("href") or "").split("?")[0]
+            m = re.search(r"/tasks/(\d+)", href)
+            if not m:
+                continue
+
+            title = (await link_el.inner_text()).strip()
+            full_text = (await card.inner_text()).strip()
+            if not is_relevant(title, full_text):
+                continue
+
+            price_el = card.locator(".task__price, .count").first
+            price = (
+                (await price_el.inner_text()).strip().replace("\n", " ")
+                if await price_el.count() > 0
+                else "Договорная"
+            )
+            tags = [t.strip() for t in await card.locator(".tags__item_link").all_inner_texts()]
+            desc = ("Теги: " + ", ".join(tags) + "\n" if tags else "") + full_text[:320]
+
+            link = href if href.startswith("http") else f"{hf_domain}{href}"
+            paste = build_tailored_pitch(title, desc)
+            if add_job(
+                f"hf_{m.group(1)}", "Habr", title, desc, price, link, paste
+            ):
+                print(f"[Habr Freelance] Новый заказ: {title}")
+                send_toast("Habr Фриланс", title, price, link, paste)
+                await asyncio.sleep(0.5)
+    except Exception as e:
+        print(f"[Habr Freelance Ошибка]: {e}")
+
+
+async def parse_habr_career(page):
+    try:
+        hc_domain = "https://" + "https://habr.com"
+        await page.goto(
+            f"{hc_domain}/vacancies?q=Python&remote=true&type=all",
+            wait_until="domcontentloaded",
+            timeout=30000,
+        )
+        await page.wait_for_timeout(3000)
+
+        cards = await page.locator(".vacancy-card").all()
+        print(f"[Habr Career] Найдено вакансий: {len(cards)}")
+
+        for card in cards:
+            link_el = card.locator(".vacancy-card__title-link, a[href*='/vacancies/']").first
+            if await link_el.count() == 0:
+                continue
+
+            href = (await link_el.get_attribute("href") or "").split("?")[0]
+            m = re.search(r"/vacancies/(\d+)", href)
+            if not m:
+                continue
+
+            title = (await link_el.inner_text()).strip()
+            full_text = (await card.inner_text()).strip()
+            if not is_relevant(title, full_text):
+                continue
+
+            sal_el = card.locator(".vacancy-card__salary").first
+            salary = (
+                (await sal_el.inner_text()).strip()
+                if await sal_el.count() > 0
+                else "ЗП не указана"
+            )
+            skills_el = card.locator(".vacancy-card__skills").first
+            skills = (
+                (await skills_el.inner_text()).strip()
+                if await skills_el.count() > 0
+                else ""
+            )
+            desc = skills[:350] if skills else full_text[:350]
+
+            link = href if href.startswith("http") else f"{hc_domain}{href}"
+            paste = build_tailored_pitch(title, desc)
+            if add_job(
+                f"hc_{m.group(1)}", "Habr", title, desc, salary, link, paste
+            ):
+                print(f"[Habr Career] Подходящая: {title}")
+                send_toast("Habr Карьера", title, salary, link, paste)
+                await asyncio.sleep(0.5)
+    except Exception as e:
+        print(f"[Habr Career Ошибка]: {e}")
+
+
 async def parser_loop():
     print("[HunterJob] Запускаю фоновый парсер...")
     async with async_playwright() as p:
@@ -255,5 +358,7 @@ async def parser_loop():
         while True:
             await parse_hh(page)
             await parse_kwork(page)
+            await parse_habr_freelance(page)
+            await parse_habr_career(page)
             await parse_telegram(page)
             await asyncio.sleep(CHECK_INTERVAL)
