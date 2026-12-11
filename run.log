@@ -13,3 +13,67 @@ INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
 [Habr Career] Найдено вакансий: 0
 [HH | Junior Python | стр.1] Найдено карточек: 19
 [HH Ошибка | Junior Python]: unable to open database file
+
+=== СТАРТ 2026-12-11 19:43:25 ===
+INFO:     Started server process [11712]
+INFO:     Waiting for application startup.
+=== Старт параллельного цикла сканирования HunterJob ===
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+[Kwork] Найдено проектов в IT: 12
+[Kwork Ошибка]: unable to open database file
+[FL.ru Ошибка]: unable to open database file
+[HH | Python разработчик | стр.1] Найдено карточек: 100
+[HH Ошибка | Python разработчик]: unable to open database file
+[HH | Junior Python | стр.1] Найдено карточек: 19
+[HH Ошибка | Junior Python]: unable to open database file
+[HH | парсинг данных | стр.1] Найдено карточек: 11
+[HH Ошибка | парсинг данных]: unable to open database file
+[Habr Career] Найдено вакансий: 0
+[HH | Wildberries API | стр.1] Найдено карточек: 29
+[HH Ошибка | Wildberries API]: unable to open database file
+[HH | Ozon API | стр.1] Найдено карточек: 27
+[HH Ошибка | Ozon API]: unable to open database file
+[HH | Telegram бот Python | стр.1] Найдено карточек: 11
+[HH Ошибка | Telegram бот Python]: unable to open database file
+[HH | автоматизация Python | стр.1] Найдено карточек: 100
+[HH Ошибка | автоматизация Python]: unable to open database file
+[HH | интеграция API | стр.1] Найдено карточек: 100
+[HH Ошибка | интеграция API]: unable to open database file
+[HH | FastAPI | стр.1] Найдено карточек: 24
+[HH Ошибка | FastAPI]: unable to open database file
+[RemoteOK Ошибка]: The read operation timed out
+[Remotive Ошибка]: HTTP Error 403: Forbidden
+[Arbeitnow Ошибка]: HTTP Error 403: Forbidden
+[WeWorkRemotely Ошибка]: no element found: line 1, column 0
+[International] Добавлено зарубежных вакансий: 0
+=== Цикл завершён. Пауза 1800 сек. ===
+=== Старт параллельного цикла сканирования HunterJob ===
+[Kwork] Найдено проектов в IT: 12
+[Kwork Ошибка]: unable to open database file
+[FL.ru Ошибка]: unable to open database file
+[HH | Python разработчик | стр.1] Найдено карточек: 100
+[HH Ошибка | Python разработчик]: unable to open database file
+[HH | Junior Python | стр.1] Найдено карточек: 19
+[HH Ошибка | Junior Python]: unable to open database file
+[Habr Career] Найдено вакансий: 0
+[HH | парсинг данных | стр.1] Найдено карточек: 11
+[HH Ошибка | парсинг данных]: unable to open database file
+[HH | Wildberries API | стр.1] Найдено карточек: 29
+[HH Ошибка | Wildberries API]: unable to open database file
+[HH | Ozon API | стр.1] Найдено карточек: 27
+[HH Ошибка | Ozon API]: unable to open database file
+[HH | Telegram бот Python | стр.1] Найдено карточек: 11
+[HH Ошибка | Telegram бот Python]: unable to open database file
+[HH | автоматизация Python | стр.1] Найдено карточек: 100
+[HH Ошибка | автоматизация Python]: unable to open database file
+[HH | интеграция API | стр.1] Найдено карточек: 100
+[HH Ошибка | интеграция API]: unable to open database file
+[HH | FastAPI | стр.1] Найдено карточек: 24
+[HH Ошибка | FastAPI]: unable to open database file
+[RemoteOK Ошибка]: The read operation timed out
+[Remotive Ошибка]: HTTP Error 403: Forbidden
+[Arbeitnow Ошибка]: HTTP Error 403: Forbidden
+[WeWorkRemotely Ошибка]: no element found: line 1, column 0
+[International] Добавлено зарубежных вакансий: 0
+=== Цикл завершён. Пауза 1800 сек. ===
