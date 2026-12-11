@@ -71,5 +71,6 @@ Hunterjob/
 ├── mini.js
 ├── README.md
 ├── README_HUNTER.md
+├── run.log
 └── scraper.py
 ```

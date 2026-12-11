@@ -1,0 +1,15 @@
+
+=== СТАРТ 2026-12-11 14:34:46 ===
+INFO:     Started server process [5772]
+INFO:     Waiting for application startup.
+=== Старт параллельного цикла сканирования HunterJob ===
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+[Kwork] Найдено проектов в IT: 12
+[Kwork Ошибка]: unable to open database file
+[HH | Python разработчик | стр.1] Найдено карточек: 100
+[HH Ошибка | Python разработчик]: unable to open database file
+[FL.ru Ошибка]: unable to open database file
+[Habr Career] Найдено вакансий: 0
+[HH | Junior Python | стр.1] Найдено карточек: 19
+[HH Ошибка | Junior Python]: unable to open database file
