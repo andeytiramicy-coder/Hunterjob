@@ -5,6 +5,7 @@ from ai_advisor import build_tailored_pitch
 from config import CHECK_INTERVAL, SEARCH_QUERIES
 from database import add_job
 from freelance_parsers import is_relevant, parse_fl_ru, parse_kwork, send_toast
+from international_parsers import parse_all_international
 from playwright.async_api import async_playwright
 
 
@@ -169,6 +170,7 @@ async def run_cycle():
                 parse_kwork(page_kw),
                 parse_fl_ru(page_fl),
                 parse_habr_career(page_hc),
+                parse_all_international(),
                 return_exceptions=True,
             )
         finally:
