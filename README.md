@@ -81,3 +81,23 @@
 | `POST` | `/api/v1/ai-resume/dialog/step` | Отправить ответ на текущий шаг и получить следующий вопрос ИИ |
 | `POST` | `/api/v1/ai-resume/generate` | Сгенерировать структурированное резюме на RU и EN и сохранить в профиль |
 | `GET` | `/api/v1/ai-resume/profile` | Получить сохранённое двуязычное резюме из профиля пользователя |
+
+## 📂 Архитектура проекта
+
+```text
+Hunterjob/
+├── ai_advisor.py
+├── app.py
+├── config.py
+├── database.py
+├── freelance_parsers.py
+├── gigachat_client.py
+├── index.html
+├── international_parsers.py
+├── local_hunter.py
+├── mini.js
+├── README.md
+├── README_HUNTER.md
+├── run.log
+└── scraper.py
+```
