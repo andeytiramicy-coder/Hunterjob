@@ -2,81 +2,72 @@
 <html lang="ru">
 <head>
     <meta charset="utf-8">
-    <title>HunterJob — Миникарта</title>
+    <title>HunterJob Global — РФ + США/Мир</title>
     <style>
         :root { --bg: #0b1120; --card: #1e293b; --border: #334155; --text: #f8fafc; --muted: #94a3b8; --accent: #3b82f6; --green: #10b981; }
         * { box-sizing: border-box; }
-        body { background: var(--bg); color: var(--text); font-family: system-ui, sans-serif; margin: 0; padding: 14px; display: flex; flex-direction: column; height: 100vh; }
-        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-        .logo { font-weight: 800; font-size: 18px; }
-        .tabs { display: flex; gap: 6px; margin-bottom: 12px; }
-        .tab { flex: 1; padding: 8px 4px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--muted); font-weight: 700; font-size: 13px; cursor: pointer; text-align: center; }
+        body { background: var(--bg); color: var(--text); font-family: system-ui, sans-serif; margin: 0; padding: 12px; display: flex; flex-direction: column; height: 100vh; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+        .logo { font-weight: 800; font-size: 16px; }
+        .regions { display: flex; gap: 5px; margin-bottom: 8px; }
+        .reg-btn { flex: 1; padding: 6px; border-radius: 7px; border: 1px solid var(--border); background: #0f172a; color: var(--muted); font-weight: 700; font-size: 12px; cursor: pointer; }
+        .reg-btn.active { background: #1d4ed8; color: #fff; border-color: #3b82f6; }
+        .tabs { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+        .tab { padding: 5px 8px; border-radius: 7px; border: 1px solid var(--border); background: var(--card); color: var(--muted); font-weight: 700; font-size: 11.5px; cursor: pointer; }
         .tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-        .progress { font-size: 12px; color: var(--muted); margin-bottom: 10px; display: flex; justify-content: space-between; }
-        .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; overflow-y: auto; }
-        .meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 10px; }
-        .price { color: #38bdf8; font-weight: 700; font-size: 14px; }
-        h2 { margin: 0 0 12px 0; font-size: 19px; line-height: 1.3; }
-        .desc { background: #0f172a; border-left: 3px solid var(--accent); padding: 12px; border-radius: 8px; font-size: 13.5px; line-height: 1.5; color: #cbd5e1; margin-bottom: 14px; white-space: pre-line; }
-        .ai-box { margin-bottom: 12px; padding: 10px 12px; border-radius: 8px; background: #131c31; border: 1px solid #3b82f6; font-size: 13px; line-height: 1.45; }
-        .pitch-box { margin-bottom: 12px; padding: 10px 12px; border-radius: 8px; background: #0f172a; border: 1px solid #334155; }
-        .pitch-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 12px; font-weight: 700; color: #38bdf8; }
-        .pitch-actions { display: flex; gap: 6px; }
-        .pitch-btn { background: #1e293b; color: #f8fafc; border: 1px solid #475569; border-radius: 6px; padding: 3px 8px; font-size: 11px; font-weight: 600; cursor: pointer; }
-        .pitch-btn:hover { background: #334155; }
-        .pitch-text { width: 100%; min-height: 115px; background: #0b1120; color: #e2e8f0; border: 1px solid #1e293b; border-radius: 6px; padding: 8px; font-size: 12.5px; line-height: 1.45; resize: vertical; font-family: inherit; }
-        .controls { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
-        .btn-go { width: 100%; padding: 14px; border-radius: 10px; border: none; background: var(--green); color: #fff; font-weight: 800; font-size: 15px; cursor: pointer; }
-        .btn-go:hover { background: #059669; }
-        .btn-skip { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid var(--border); background: transparent; color: var(--muted); font-weight: 600; font-size: 13px; cursor: pointer; }
-        .btn-skip:hover { background: #1e293b; color: #fff; }
-        .hr-box { margin-top: 10px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
+        .progress { font-size: 11.5px; color: var(--muted); margin-bottom: 8px; display: flex; justify-content: space-between; }
+        .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; flex: 1; display: flex; flex-direction: column; overflow-y: auto; }
+        .meta { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); margin-bottom: 6px; }
+        .price { color: #38bdf8; font-weight: 700; font-size: 13px; }
+        h2 { margin: 0 0 8px 0; font-size: 17px; line-height: 1.3; }
+        .tools-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+        .tool-btn { background: #0f172a; color: #e2e8f0; border: 1px solid #475569; border-radius: 7px; padding: 5px 9px; font-size: 11.5px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
+        .tool-btn:hover { background: #334155; }
+        .tg-btn { background: #0284c7; border-color: #38bdf8; color: #fff; }
+        .wa-btn { background: #059669; border-color: #34d399; color: #fff; }
+        .desc { background: #0f172a; border-left: 3px solid var(--accent); padding: 10px; border-radius: 8px; font-size: 13px; line-height: 1.45; color: #cbd5e1; margin-bottom: 10px; white-space: pre-line; }
+        .ai-box { margin-bottom: 10px; padding: 8px 10px; border-radius: 8px; background: #131c31; border: 1px solid #3b82f6; font-size: 12.5px; line-height: 1.4; }
+        .pitch-box { margin-bottom: 8px; padding: 8px 10px; border-radius: 8px; background: #0f172a; border: 1px solid #334155; }
+        .pitch-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 11.5px; font-weight: 700; color: #38bdf8; }
+        .pitch-text { width: 100%; min-height: 100px; background: #0b1120; color: #e2e8f0; border: 1px solid #1e293b; border-radius: 6px; padding: 7px; font-size: 12px; line-height: 1.4; resize: vertical; font-family: inherit; }
+        .controls { display: flex; gap: 8px; margin-top: 8px; }
+        .btn-go { flex: 2; padding: 11px; border-radius: 9px; border: none; background: var(--green); color: #fff; font-weight: 800; font-size: 13.5px; cursor: pointer; }
+        .btn-skip { flex: 1; padding: 11px; border-radius: 9px; border: 1px solid var(--border); background: transparent; color: var(--muted); font-weight: 700; font-size: 12.5px; cursor: pointer; }
+        .hr-box { margin-top: 8px; background: var(--card); border: 1px solid var(--border); border-radius: 9px; padding: 8px; }
         .hr-row { display: flex; gap: 6px; }
-        .hr-inp { flex: 1; background: #0f172a; border: 1px solid var(--border); color: #fff; padding: 7px 9px; border-radius: 7px; font-size: 12.5px; }
-        .hr-btn { background: var(--accent); color: #fff; border: none; border-radius: 7px; padding: 0 12px; font-weight: 700; cursor: pointer; }
-        .hr-ans { font-size: 12px; color: #cbd5e1; margin-top: 6px; white-space: pre-line; max-height: 120px; overflow-y: auto; }
-        .hint { text-align: center; font-size: 11px; color: #64748b; margin-top: 8px; }
+        .hr-inp { flex: 1; background: #0f172a; border: 1px solid var(--border); color: #fff; padding: 6px 8px; border-radius: 6px; font-size: 12px; }
+        .hr-btn { background: var(--accent); color: #fff; border: none; border-radius: 6px; padding: 0 10px; font-weight: 700; cursor: pointer; }
+        .hr-ans { font-size: 11.5px; color: #cbd5e1; margin-top: 5px; white-space: pre-line; max-height: 90px; overflow-y: auto; }
         .empty { text-align: center; margin: auto; color: var(--muted); line-height: 1.6; }
     </style>
 </head>
 <body>
     <div class="header">
-        <span class="logo">🎯 HunterJob Mini</span>
-        <button onclick="loadData()" style="background:#1e293b;color:#fff;border:1px solid #334155;border-radius:6px;padding:5px 10px;cursor:pointer;font-size:12px;">🔄 Обновить</button>
+        <span class="logo">🎯 HunterJob Global</span>
+        <button onclick="loadData()" class="tool-btn">🔄 Обновить</button>
     </div>
-
-    <div class="tabs">
-        <div class="tab active" id="tab-HH.ru" onclick="setSource('HH.ru')">HH.ru (<span id="cnt-HH.ru">0</span>)</div>
-        <div class="tab" id="tab-Kwork" onclick="setSource('Kwork')">Kwork (<span id="cnt-Kwork">0</span>)</div>
-        <div class="tab" id="tab-FL.ru" onclick="setSource('FL.ru')">FL.ru (<span id="cnt-FL.ru">0</span>)</div>
-        <div class="tab" id="tab-Habr Career" onclick="setSource('Habr Career')">Habr (<span id="cnt-Habr Career">0</span>)</div>
+    <div class="regions">
+        <button class="reg-btn active" id="reg-ALL" onclick="setRegion('ALL')">🌍 Все (<span id="rcnt-ALL">0</span>)</button>
+        <button class="reg-btn" id="reg-RU" onclick="setRegion('RU')">🇷🇺 РФ / СНГ (<span id="rcnt-RU">0</span>)</button>
+        <button class="reg-btn" id="reg-INTL" onclick="setRegion('INTL')">🇺🇸 США / Мир (<span id="rcnt-INTL">0</span>)</button>
     </div>
-
+    <div class="tabs" id="source-tabs"></div>
     <div class="progress">
         <span id="queue-info">Осталось в очереди: 0</span>
         <span id="status-msg" style="color:#10b981;"></span>
     </div>
-
     <div class="card" id="card-container"></div>
-
     <div class="controls" id="controls-box">
-        <button class="btn-go" onclick="applyCurrent()">⚡ Откликнуться (Паста + Открыть) [Пробел]</button>
-        <button class="btn-skip" onclick="skipCurrent()">⏭ Пропустить вакансию [Стрелка →]</button>
+        <button class="btn-go" onclick="applyCurrent()">⚡ Откликнуться + Открыть [Space]</button>
+        <button class="btn-skip" onclick="skipCurrent()">⏭ Пропустить [→]</button>
     </div>
-
     <div class="hr-box">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-            <span style="font-size:12px;font-weight:700;color:#38bdf8;">🤖 Авто-ответ ИИ-боту HH (по твоим проектам):</span>
-            <button id="hr-copy-btn" onclick="copyHrReply()" style="display:none;background:#1e293b;color:#38bdf8;border:1px solid #334155;border-radius:6px;padding:3px 8px;font-size:11px;font-weight:700;cursor:pointer;">📋 Скопировать ответ</button>
-        </div>
         <div class="hr-row">
-            <input class="hr-inp" id="hr-q" placeholder="Вставь вопрос бота HH и жми Enter..." onkeydown="if(event.key==='Enter')askHrReply()">
-            <button class="hr-btn" onclick="askHrReply()">→</button>
+            <input class="hr-inp" id="hr-q" placeholder="Вопрос HR / заказчика — ИИ ответит по твоим проектам..." onkeydown="if(event.key==='Enter')askHrReply()">
+            <button class="hr-btn" onclick="askHrReply()">🤖 Ответить</button>
         </div>
         <div class="hr-ans" id="hr-ans"></div>
     </div>
-
-    <div class="hint">Прижми окно сбоку через Win + ←</div>
-    <script src="/mini.js?v=2"></script>
+    <script src="/mini.js?v=7"></script>
 </body>
 </html>
