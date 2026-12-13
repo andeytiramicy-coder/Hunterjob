@@ -77,3 +77,10 @@ INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
 [WeWorkRemotely Ошибка]: no element found: line 1, column 0
 [International] Добавлено зарубежных вакансий: 0
 === Цикл завершён. Пауза 1800 сек. ===
+INFO:     Started server process [12772]
+INFO:     Waiting for application startup.
+=== Старт параллельного цикла сканирования HunterJob ===
+INFO:     Application startup complete.
+ERROR:    [Errno 13] error while attempting to bind on address ('127.0.0.1', 8000): [winerror 10013] сделана попытка доступа к сокету методом, запрещенным правами доступа
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
