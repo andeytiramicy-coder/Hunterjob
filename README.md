@@ -48,3 +48,26 @@ A multilingual remote job and freelance task aggregator built with **Python (Fas
 
 * **Developer:** Ivan ([https://github.com](https://github.com))
 * **Telegram:** [@aoriastra](https://t.me)
+
+## 📂 Архитектура проекта
+
+```text
+Hunterjob/
+├── ai_advisor.py
+├── app.py
+├── config.py
+├── contact_extractor.py
+├── database.py
+├── freelance_parsers.py
+├── gigachat_client.py
+├── index.html
+├── international_parsers.py
+├── legal_api_parsers.py
+├── local_hunter.py
+├── mini.js
+├── PROFILE_README.md
+├── README.md
+├── README_HUNTER.md
+├── run.log
+└── scraper.py
+```
