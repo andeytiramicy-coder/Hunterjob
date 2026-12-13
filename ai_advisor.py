@@ -116,7 +116,6 @@ def fetch_clean_text(url: str) -> str:
         return pw_text
     raise RuntimeError("Не удалось извлечь текст со страницы")
 
-
 def _parse_structured_reply(raw: str, fallback_pitch: str) -> tuple[str, str, str]:
     verdict = "✅ ОТКЛИКАТЬСЯ"
     reason = "Проверено через GigaChat AI"
@@ -157,7 +156,7 @@ def analyze_job(title: str, url: str, desc: str = "") -> dict:
         "1. Если в вакансии основной стек НЕ Python (например: Bitrix24, PHP, 1С, Java, C#, frontend без бэкенда) или нужен строго офис / Senior 5+ лет — ставь VERDICT: ❌ ПРОПУСТИТЬ.\n"
         "2. КАТЕГОРИЧЕСКИ ЗАПРЕЩЕНО выдумывать опыт с технологиями, которых нет в списке моих проектов выше (не приписывай себе Bitrix24, PHP, 1С и т.д.).\n"
         "3. Запрещено писать в третьем лице («Иван готов...», «Его опыт...») и использовать штампы («идеальный кандидат», «посвятить время компании»).\n"
-        "4. В блоке PITCH напиши живое короткое письмо (5-6 строк) от первого лица по сути задачи: начни с «Здравствуйте!», укажи 1-2 реальных проекта из моего списка выше под эту задачу, добавь ссылку https://github.com и в конце подпись: «С уважением, Иван (Telegram: @aoriastra)».\n\n"
+        f"4. В блоке PITCH напиши живое короткое письмо (5-6 строк) от первого лица по сути задачи: начни с «Здравствуйте!», укажи 1-2 реальных проекта из моего списка выше под эту задачу, добавь ссылку {GITHUB_PROFILE} и в конце подпись: «С уважением, Иван (Telegram: @aoriastra)».\n\n"
         "Ответь строго по формату (без markdown):\n"
         "VERDICT: ✅ ОТКЛИКАТЬСЯ (или ❌ ПРОПУСТИТЬ)\n"
         "REASON: 1 короткое предложение почему\n"
@@ -195,3 +194,41 @@ def generate_hr_reply(question: str) -> dict:
     except Exception as e:
         print(f"[AI HR Ошибка]: {e}")
         return {"reply": HH_RESUME_PASTE}
+
+
+def translate_job_to_ru(title: str, desc: str) -> dict:
+    prompt = (
+        "Переведи заголовок и описание вакансии/заказа с английского/немецкого на естественный русский язык. "
+        "Сохрани названия технологий (Python, FastAPI, Docker и т.д.) и сумму оплаты без искажений. "
+        "Ответь строго в формате:\nTITLE_RU: ...\nDESC_RU: ...\n\n"
+        f"Title: {title}\nDescription: {desc[:3000]}"
+    )
+    try:
+        raw, engine = ask_ai(prompt, temperature=0.2)
+        t_ru = title
+        d_ru = raw
+        m_t = re.search(r"TITLE_RU:\s*(.+)", raw)
+        if m_t:
+            t_ru = m_t.group(1).strip()
+        if "DESC_RU:" in raw:
+            d_ru = raw.split("DESC_RU:", 1)[1].strip()
+        return {"title_ru": t_ru, "desc_ru": d_ru, "engine": engine}
+    except Exception as e:
+        return {"title_ru": title, "desc_ru": f"⚠️ Ошибка перевода ({e}):\n{desc}", "engine": "fallback"}
+
+
+def build_tailored_resume(title: str, desc: str, lang: str = "auto") -> dict:
+    is_en = lang == "en" or (lang == "auto" and not re.search(r"[а-яА-ЯёЁ]", f"{title} {desc[:250]}"))
+    target_lang = "English" if is_en else "Русский"
+    prompt = (
+        f"Составь лаконичное, сильное резюме и короткий отклик кандидата Ивана (Python / AI Developer, Telegram: @aoriastra, GitHub: {GITHUB_PROFILE}) "
+        f"строго на языке: {target_lang}, адаптированное под конкретную вакансию/заказ ниже.\n"
+        f"{MY_PORTFOLIO_CONTEXT}\n\n"
+        f"Вакансия/Задача: {title}\nОписание: {desc[:2500]}\n\n"
+        "Структура (без лишней воды, до 25 строк): 1) Заголовок и стек под задачу, 2) Релевантные коммерческие/пет-проекты, 3) Контакты (@aoriastra, GitHub)."
+    )
+    try:
+        resume_txt, engine = ask_ai(prompt, temperature=0.3)
+        return {"resume": resume_txt, "lang": "EN" if is_en else "RU", "engine": engine}
+    except Exception as e:
+        return {"resume": HH_RESUME_PASTE, "lang": "RU", "engine": f"fallback: {e}"}
