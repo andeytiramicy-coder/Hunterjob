@@ -1,39 +1,39 @@
-# Привет! Я Иван — Python Backend & AI Developer 👋
+# Hi, I'm Ivan — Python Backend & AI Automation Engineer 👋
 
-Специализируюсь на быстрой разработке и внедрении рабочих IT-продуктов на **Python**: высокопроизводительных сервисов на **FastAPI**, асинхронных парсеров, интеграций с внешними API, Telegram-ботов, Fullstack веб-платформ и систем автоматизации с использованием LLM.
+I specialize in building production-grade **Python** backend systems, high-throughput asynchronous web scrapers, API integrations, Telegram bots, Fullstack web applications, and autonomous LLM-driven developer tools.
 
-- 🌍 **Локация и формат:** Россия (Хабаровск, UTC+10), удалённая работа (Full-time / Project-based)
-- 💬 **Прямая связь (Telegram):** [@aoriastra](https://t.me)
+- 🌍 **Location & Availability:** Remote (Full-time / Contract / Project-based)
+- 💬 **Direct Contact (Telegram):** [@aoriastra](https://t.me)
 - 💻 **GitHub:** [https://github.com](https://github.com)
 
 ---
 
-### 🛠 Технологический стек
+### 🛠 Core Tech Stack
 
 ![Python](https://shields.io)
 ![FastAPI](https://shields.io)
 ![TypeScript](https://shields.io)
 ![Playwright](https://shields.io)
 ![SQLite](https://shields.io)
-![Godot](https://shields.io)
+![Godot 4](https://shields.io)
 ![Java](https://shields.io)
 
 ---
 
-### 🚀 Избранные проекты
+### 🚀 Featured Projects
 
-| Проект | Описание и ключевые технологии |
+| Project | Overview & Architecture |
 | :--- | :--- |
-| **[ai_helper](https://github.com)** | Автономный мультиагентный оркестратор разработки и CI/CD-конвейер на Python с веб-панелью, удалённым управлением с мобильного, AST-валидацией и автопушем в GitHub. |
-| **[wb_stocks_service](https://github.com)** | Асинхронный сервис синхронизации остатков по складам (FBS) и автоматической привязки кодов маркировки **Честного знака (КИЗ)** через Wildberries API (`FastAPI`, `httpx`, `asyncio`). |
-| **[builders_parser](https://github.com)** | Высокоскоростной B2B-парсер 2ГИС и Яндекс Карт (`Playwright`, `SQLite`, обход сайтов, MX-валидация email, SMTP/IMAP-рассылка и автоконтроль отскоков). |
-| **[Hunterjob](https://github.com)** | Мультиязычный агрегатор вакансий и фриланс-заказов (РФ, СНГ, США, ЕС) через легальные API/RSS с ИИ-переводчиком, генератором резюме (RU/EN) и прямым переходом в Telegram заказчика. |
-| **[verblume-v2](https://github.com)** | Fullstack веб-платформа и PWA с офлайн-режимом, читалкой книг (`.fb2`/`.docx`), мессенджером, лентой шортсов и встроенным ИИ-ассистентом (`FastAPI`, `TypeScript`, `SQLite`, `LLM API`). |
-| **[TwilightBreweryAddon](https://github.com)** | Игровое расширение для PaperMC 1.21+ на Java с 3D-виджетами в открытом мире, физикой ингредиентов и системой рецептов. |
+| **[ai-code-factory](https://github.com)** | Autonomous multi-agent orchestration & CI/CD pipeline in Python featuring AST syntax validation, self-healing watchdogs, mobile remote control, and automated GitHub delivery. |
+| **[wb_stocks_service](https://github.com)** | Asynchronous microservice (`FastAPI`, `httpx`, `asyncio`) for multi-warehouse FBS inventory sync and automated DataMatrix / Honest Sign (`SGTIN`) code binding via Wildberries API. |
+| **[builders_parser](https://github.com)** | High-speed B2B lead generation & contact enrichment suite (`Playwright`, `SQLite`, DNS/MX email validation, and automated SMTP/IMAP outreach). |
+| **[Hunterjob](https://github.com)** | Global remote job & freelance aggregator (US, EU, CIS) powered by official APIs/RSS, instant AI translation, tailored RU/EN resume generation, and 1-click Telegram outreach. |
+| **[verblume-v2](https://github.com)** | Fullstack reading & social PWA with offline caching, `.fb2`/`.docx` book parser, short-form feed, real-time messaging, and embedded LLM assistant (`FastAPI`, `TypeScript`, `SQLite`). |
+| **[TwilightBreweryAddon](https://github.com)** | PaperMC 1.21+ server plugin in Java 21 featuring open-world 3D holographic widgets, ingredient physics, interactive brewing mini-games, and custom recipe matching. |
 
 ---
 
-### 🤝 Открыт к предложениям
+### 🤝 Let's Work Together
 
-Готов подключиться к разработке Python-бэкенда (`FastAPI`), сложных парсеров, Telegram-ботов, API-интеграций и ИИ-инструментов.  
-👉 **Написать напрямую в Telegram:** [@aoriastra](https://t.me)
+Open to backend engineering roles (`Python` / `FastAPI`), custom scraping pipelines, AI agent integrations, and automation systems.  
+👉 **Message me directly on Telegram:** [@aoriastra](https://t.me)
