@@ -95,6 +95,7 @@ Hunterjob/
 ├── gigachat_client.py
 ├── index.html
 ├── international_parsers.py
+├── legal_api_parsers.py
 ├── local_hunter.py
 ├── mini.js
 ├── README.md
