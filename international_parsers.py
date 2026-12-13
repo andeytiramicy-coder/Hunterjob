@@ -15,15 +15,13 @@ USER_AGENTS = [
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36",
     "Mozilla/5.0 (X11; Linux x86_64; rv:132.0) Gecko/20100101 Firefox/132.0",
-    "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:131.0) Gecko/20100101 Firefox/131.0",
-    "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15",
 ]
 
 _HTML_TAG_RE = re.compile(r"<[^>]+>")
 _SEM = asyncio.Semaphore(2)
 
 
-def _clean_html(raw: str, limit: int = 360) -> str:
+def _clean_html(raw: str, limit: int = 380) -> str:
     txt = unescape(_HTML_TAG_RE.sub(" ", raw or ""))
     return re.sub(r"\s+", " ", txt).strip()[:limit]
 
@@ -45,12 +43,12 @@ def _fetch_sync(url: str, accept: str = "application/json,text/xml,*/*") -> str:
 async def _fetch_antibot(url: str, accept: str = "application/json,text/xml,*/*", retries: int = 3) -> str:
     async with _SEM:
         for attempt in range(1, retries + 1):
-            await asyncio.sleep(random.uniform(1.1, 2.8))
+            await asyncio.sleep(random.uniform(1.0, 2.2))
             try:
                 return await asyncio.to_thread(_fetch_sync, url, accept)
             except urllib.error.HTTPError as e:
                 if e.code in (429, 503, 403) and attempt < retries:
-                    await asyncio.sleep(2.5 * attempt + random.uniform(0.5, 2.0))
+                    await asyncio.sleep(2.0 * attempt)
                     continue
                 raise
             except Exception:
@@ -68,7 +66,7 @@ async def _save_foreign_job(jid: str, source: str, title: str, desc: str, price:
     if add_job(jid, source, title, desc, price, link, paste):
         print(f"[{source}] Новая зарубежная вакансия: {title}")
         send_toast(source, title, price, link, paste)
-        await asyncio.sleep(0.35)
+        await asyncio.sleep(0.3)
         return True
     return False
 
@@ -78,7 +76,7 @@ async def parse_remoteok() -> int:
     try:
         raw = await _fetch_antibot("https://remoteok.com", "application/json")
         data = json.loads(raw)
-        for item in data[1:60]:
+        for item in data[1:70]:
             if not isinstance(item, dict):
                 continue
             jid = f"rok_{item.get('id') or item.get('slug')}"
@@ -104,7 +102,7 @@ async def parse_remotive() -> int:
     try:
         raw = await _fetch_antibot("https://remotive.com", "application/json")
         jobs = json.loads(raw).get("jobs") or []
-        for item in jobs[:60]:
+        for item in jobs[:80]:
             jid = f"rem_{item.get('id')}"
             title = (item.get("title") or "").strip()
             comp = (item.get("company_name") or "").strip()
@@ -124,7 +122,7 @@ async def parse_arbeitnow() -> int:
     try:
         raw = await _fetch_antibot("https://arbeitnow.com", "application/json")
         jobs = json.loads(raw).get("data") or []
-        for item in jobs[:60]:
+        for item in jobs[:80]:
             slug = str(item.get("slug") or "")[:48]
             title = (item.get("title") or "").strip()
             comp = (item.get("company_name") or "").strip()
@@ -144,7 +142,7 @@ async def parse_weworkremotely() -> int:
     try:
         raw = await _fetch_antibot("https://weworkremotely.com", "application/rss+xml,text/xml")
         root = ET.fromstring(raw)
-        for idx, item in enumerate(root.findall(".//item")[:60]):
+        for idx, item in enumerate(root.findall(".//item")[:70]):
             title = (item.findtext("title") or "").strip()
             link = (item.findtext("link") or "").strip()
             guid = (item.findtext("guid") or link or str(idx)).strip()[-40:]
