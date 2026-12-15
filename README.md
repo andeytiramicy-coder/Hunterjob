@@ -100,6 +100,7 @@ Open **http://127.0.0.1:8000** in your browser.
 
 ```text
 Hunterjob/
+├── data/
 ├── ai_advisor.py
 ├── app.py
 ├── config.py

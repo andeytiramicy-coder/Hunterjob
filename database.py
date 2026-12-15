@@ -1,11 +1,12 @@
+from pathlib import Path
 from datetime import datetime
 import sqlite3
 
-DB_PATH = "Hunterjob/hunter.db"
+DB_PATH = Path(__file__).resolve().parent / "data" / "hunterjob.db"
 
 
 def get_conn():
-    conn = sqlite3.connect(DB_PATH)
+    Path(DB_PATH).parent.mkdir(parents=True, exist_ok=True); conn = sqlite3.connect(DB_PATH, timeout=30)
     conn.row_factory = sqlite3.Row
     conn.execute("""
         CREATE TABLE IF NOT EXISTS jobs (

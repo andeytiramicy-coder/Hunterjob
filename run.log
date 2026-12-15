@@ -84,3 +84,1419 @@ INFO:     Application startup complete.
 ERROR:    [Errno 13] error while attempting to bind on address ('127.0.0.1', 8000): [winerror 10013] сделана попытка доступа к сокету методом, запрещенным правами доступа
 INFO:     Waiting for application shutdown.
 INFO:     Application shutdown complete.
+INFO:     Started server process [1144]
+INFO:     Waiting for application startup.
+=== Старт параллельного цикла сканирования HunterJob ===
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+[HH API Ошибка | Python разработчик]: HTTP Error 406: Not Acceptable
+[HH API Ошибка | Junior Python]: HTTP Error 406: Not Acceptable
+[HH API Ошибка | парсинг данных]: HTTP Error 406: Not Acceptable
+[HH API Ошибка | Wildberries API]: HTTP Error 406: Not Acceptable
+[HH API Ошибка | Ozon API]: HTTP Error 406: Not Acceptable
+[HH API Ошибка | Telegram бот Python]: HTTP Error 406: Not Acceptable
+[RSS Ошибка | FL.ru]: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1147)>
+[RSS Ошибка | Habr Freelance]: not well-formed (invalid token): line 112, column 71
+[Legal RU API/RSS] Добавлено новых вакансий/заказов: 0
+INFO:     127.0.0.1:63199 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63199 - "GET /mini.js?v=7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63199 - "GET /api/jobs HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Projects\.venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 401, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self.scope, self.receive, self.send
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Projects\.venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\.venv\Lib\site-packages\fastapi\applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\applications.py", line 113, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\middleware\errors.py", line 187, in __call__
+    raise exc
+  File "C:\Projects\.venv\Lib\site-packages\starlette\middleware\errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Projects\.venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Projects\.venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Projects\.venv\Lib\site-packages\fastapi\routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Projects\.venv\Lib\site-packages\fastapi\routing.py", line 212, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\Hunterjob\app.py", line 42, in api_jobs
+    for j in get_all_jobs():
+             ~~~~~~~~~~~~^^
+  File "C:\Projects\Hunterjob\database.py", line 53, in get_all_jobs
+    conn = get_conn()
+  File "C:\Projects\Hunterjob\database.py", line 8, in get_conn
+    conn = sqlite3.connect(DB_PATH)
+sqlite3.OperationalError: unable to open database file
+INFO:     127.0.0.1:63200 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+[Kwork] Найдено проектов в IT: 12
+[Kwork Ошибка]: unable to open database file
+[FL.ru Ошибка]: unable to open database file
+[HH | Python разработчик | стр.1] Найдено карточек: 20
+[HH Ошибка | Python разработчик]: unable to open database file
+INFO:     127.0.0.1:63200 - "GET /api/jobs HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Projects\.venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 401, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self.scope, self.receive, self.send
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Projects\.venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\.venv\Lib\site-packages\fastapi\applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\applications.py", line 113, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\middleware\errors.py", line 187, in __call__
+    raise exc
+  File "C:\Projects\.venv\Lib\site-packages\starlette\middleware\errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Projects\.venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Projects\.venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Projects\.venv\Lib\site-packages\fastapi\routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Projects\.venv\Lib\site-packages\fastapi\routing.py", line 212, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\Hunterjob\app.py", line 42, in api_jobs
+    for j in get_all_jobs():
+             ~~~~~~~~~~~~^^
+  File "C:\Projects\Hunterjob\database.py", line 53, in get_all_jobs
+    conn = get_conn()
+  File "C:\Projects\Hunterjob\database.py", line 8, in get_conn
+    conn = sqlite3.connect(DB_PATH)
+sqlite3.OperationalError: unable to open database file
+INFO:     127.0.0.1:63263 - "GET /api/jobs HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Projects\.venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 401, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self.scope, self.receive, self.send
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Projects\.venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\.venv\Lib\site-packages\fastapi\applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\applications.py", line 113, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\middleware\errors.py", line 187, in __call__
+    raise exc
+  File "C:\Projects\.venv\Lib\site-packages\starlette\middleware\errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Projects\.venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Projects\.venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Projects\.venv\Lib\site-packages\fastapi\routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Projects\.venv\Lib\site-packages\fastapi\routing.py", line 212, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\Hunterjob\app.py", line 42, in api_jobs
+    for j in get_all_jobs():
+             ~~~~~~~~~~~~^^
+  File "C:\Projects\Hunterjob\database.py", line 53, in get_all_jobs
+    conn = get_conn()
+  File "C:\Projects\Hunterjob\database.py", line 8, in get_conn
+    conn = sqlite3.connect(DB_PATH)
+sqlite3.OperationalError: unable to open database file
+INFO:     127.0.0.1:63271 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63271 - "GET /mini.js?v=7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63271 - "GET /api/jobs HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Projects\.venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 401, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self.scope, self.receive, self.send
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Projects\.venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\.venv\Lib\site-packages\fastapi\applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\applications.py", line 113, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\middleware\errors.py", line 187, in __call__
+    raise exc
+  File "C:\Projects\.venv\Lib\site-packages\starlette\middleware\errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Projects\.venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Projects\.venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Projects\.venv\Lib\site-packages\fastapi\routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Projects\.venv\Lib\site-packages\fastapi\routing.py", line 212, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\Hunterjob\app.py", line 42, in api_jobs
+    for j in get_all_jobs():
+             ~~~~~~~~~~~~^^
+  File "C:\Projects\Hunterjob\database.py", line 53, in get_all_jobs
+    conn = get_conn()
+  File "C:\Projects\Hunterjob\database.py", line 8, in get_conn
+    conn = sqlite3.connect(DB_PATH)
+sqlite3.OperationalError: unable to open database file
+[HH | Junior Python | стр.1] Найдено карточек: 13
+[HH Ошибка | Junior Python]: unable to open database file
+[Habr Career] Найдено вакансий: 0
+[HH | парсинг данных | стр.1] Найдено карточек: 11
+[HH Ошибка | парсинг данных]: unable to open database file
+[HH | Wildberries API | стр.1] Найдено карточек: 30
+[HH Ошибка | Wildberries API]: unable to open database file
+[HH | Ozon API | стр.1] Найдено карточек: 28
+[HH Ошибка | Ozon API]: unable to open database file
+[HH | Telegram бот Python | стр.1] Найдено карточек: 12
+[HH Ошибка | Telegram бот Python]: unable to open database file
+[HH | автоматизация Python | стр.1] Найдено карточек: 100
+[HH Ошибка | автоматизация Python]: unable to open database file
+[HH | интеграция API | стр.1] Найдено карточек: 100
+[HH Ошибка | интеграция API]: unable to open database file
+[HH | FastAPI | стр.1] Найдено карточек: 22
+[HH Ошибка | FastAPI]: unable to open database file
+INFO:     127.0.0.1:63272 - "GET /api/jobs HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Projects\.venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 401, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self.scope, self.receive, self.send
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Projects\.venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\.venv\Lib\site-packages\fastapi\applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\applications.py", line 113, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\middleware\errors.py", line 187, in __call__
+    raise exc
+  File "C:\Projects\.venv\Lib\site-packages\starlette\middleware\errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Projects\.venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Projects\.venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Projects\.venv\Lib\site-packages\fastapi\routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Projects\.venv\Lib\site-packages\fastapi\routing.py", line 212, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\Hunterjob\app.py", line 42, in api_jobs
+    for j in get_all_jobs():
+             ~~~~~~~~~~~~^^
+  File "C:\Projects\Hunterjob\database.py", line 53, in get_all_jobs
+    conn = get_conn()
+  File "C:\Projects\Hunterjob\database.py", line 8, in get_conn
+    conn = sqlite3.connect(DB_PATH)
+sqlite3.OperationalError: unable to open database file
+INFO:     127.0.0.1:63565 - "GET /api/jobs HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Projects\.venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 401, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self.scope, self.receive, self.send
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Projects\.venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\.venv\Lib\site-packages\fastapi\applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\applications.py", line 113, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\middleware\errors.py", line 187, in __call__
+    raise exc
+  File "C:\Projects\.venv\Lib\site-packages\starlette\middleware\errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Projects\.venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Projects\.venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Projects\.venv\Lib\site-packages\fastapi\routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Projects\.venv\Lib\site-packages\fastapi\routing.py", line 212, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\Hunterjob\app.py", line 42, in api_jobs
+    for j in get_all_jobs():
+             ~~~~~~~~~~~~^^
+  File "C:\Projects\Hunterjob\database.py", line 53, in get_all_jobs
+    conn = get_conn()
+  File "C:\Projects\Hunterjob\database.py", line 8, in get_conn
+    conn = sqlite3.connect(DB_PATH)
+sqlite3.OperationalError: unable to open database file
+INFO:     127.0.0.1:63668 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63668 - "GET /mini.js?v=7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63668 - "GET /api/jobs HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Projects\.venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 401, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self.scope, self.receive, self.send
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Projects\.venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\.venv\Lib\site-packages\fastapi\applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\applications.py", line 113, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\middleware\errors.py", line 187, in __call__
+    raise exc
+  File "C:\Projects\.venv\Lib\site-packages\starlette\middleware\errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Projects\.venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Projects\.venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Projects\.venv\Lib\site-packages\fastapi\routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Projects\.venv\Lib\site-packages\fastapi\routing.py", line 212, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\Hunterjob\app.py", line 42, in api_jobs
+    for j in get_all_jobs():
+             ~~~~~~~~~~~~^^
+  File "C:\Projects\Hunterjob\database.py", line 53, in get_all_jobs
+    conn = get_conn()
+  File "C:\Projects\Hunterjob\database.py", line 8, in get_conn
+    conn = sqlite3.connect(DB_PATH)
+sqlite3.OperationalError: unable to open database file
+[RemoteOK Ошибка]: The read operation timed out
+INFO:     127.0.0.1:63669 - "GET /api/jobs HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Projects\.venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 401, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self.scope, self.receive, self.send
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Projects\.venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\.venv\Lib\site-packages\fastapi\applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\applications.py", line 113, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\middleware\errors.py", line 187, in __call__
+    raise exc
+  File "C:\Projects\.venv\Lib\site-packages\starlette\middleware\errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Projects\.venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Projects\.venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Projects\.venv\Lib\site-packages\fastapi\routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Projects\.venv\Lib\site-packages\fastapi\routing.py", line 212, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\Hunterjob\app.py", line 42, in api_jobs
+    for j in get_all_jobs():
+             ~~~~~~~~~~~~^^
+  File "C:\Projects\Hunterjob\database.py", line 53, in get_all_jobs
+    conn = get_conn()
+  File "C:\Projects\Hunterjob\database.py", line 8, in get_conn
+    conn = sqlite3.connect(DB_PATH)
+sqlite3.OperationalError: unable to open database file
+[Remotive Ошибка]: HTTP Error 403: Forbidden
+[Arbeitnow Ошибка]: HTTP Error 403: Forbidden
+[WeWorkRemotely Ошибка]: no element found: line 1, column 0
+[International] Добавлено зарубежных вакансий: 0
+=== Цикл завершён. Пауза 1800 сек. ===
+INFO:     127.0.0.1:64079 - "GET /api/jobs HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Projects\.venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 401, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self.scope, self.receive, self.send
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Projects\.venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\.venv\Lib\site-packages\fastapi\applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\applications.py", line 113, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\middleware\errors.py", line 187, in __call__
+    raise exc
+  File "C:\Projects\.venv\Lib\site-packages\starlette\middleware\errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Projects\.venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Projects\.venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Projects\.venv\Lib\site-packages\fastapi\routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Projects\.venv\Lib\site-packages\fastapi\routing.py", line 212, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\Hunterjob\app.py", line 42, in api_jobs
+    for j in get_all_jobs():
+             ~~~~~~~~~~~~^^
+  File "C:\Projects\Hunterjob\database.py", line 53, in get_all_jobs
+    conn = get_conn()
+  File "C:\Projects\Hunterjob\database.py", line 8, in get_conn
+    conn = sqlite3.connect(DB_PATH)
+sqlite3.OperationalError: unable to open database file
+INFO:     127.0.0.1:64085 - "GET /api/jobs HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Projects\.venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 401, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self.scope, self.receive, self.send
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Projects\.venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\.venv\Lib\site-packages\fastapi\applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\applications.py", line 113, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\middleware\errors.py", line 187, in __call__
+    raise exc
+  File "C:\Projects\.venv\Lib\site-packages\starlette\middleware\errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Projects\.venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Projects\.venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Projects\.venv\Lib\site-packages\fastapi\routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Projects\.venv\Lib\site-packages\fastapi\routing.py", line 212, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\Hunterjob\app.py", line 42, in api_jobs
+    for j in get_all_jobs():
+             ~~~~~~~~~~~~^^
+  File "C:\Projects\Hunterjob\database.py", line 53, in get_all_jobs
+    conn = get_conn()
+  File "C:\Projects\Hunterjob\database.py", line 8, in get_conn
+    conn = sqlite3.connect(DB_PATH)
+sqlite3.OperationalError: unable to open database file
+INFO:     127.0.0.1:64086 - "GET /api/jobs HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Projects\.venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 401, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self.scope, self.receive, self.send
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Projects\.venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\.venv\Lib\site-packages\fastapi\applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\applications.py", line 113, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\middleware\errors.py", line 187, in __call__
+    raise exc
+  File "C:\Projects\.venv\Lib\site-packages\starlette\middleware\errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Projects\.venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Projects\.venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Projects\.venv\Lib\site-packages\fastapi\routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Projects\.venv\Lib\site-packages\fastapi\routing.py", line 212, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\Hunterjob\app.py", line 42, in api_jobs
+    for j in get_all_jobs():
+             ~~~~~~~~~~~~^^
+  File "C:\Projects\Hunterjob\database.py", line 53, in get_all_jobs
+    conn = get_conn()
+  File "C:\Projects\Hunterjob\database.py", line 8, in get_conn
+    conn = sqlite3.connect(DB_PATH)
+sqlite3.OperationalError: unable to open database file
+INFO:     127.0.0.1:64087 - "GET /api/jobs HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Projects\.venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 401, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self.scope, self.receive, self.send
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Projects\.venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\.venv\Lib\site-packages\fastapi\applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\applications.py", line 113, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\middleware\errors.py", line 187, in __call__
+    raise exc
+  File "C:\Projects\.venv\Lib\site-packages\starlette\middleware\errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Projects\.venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Projects\.venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Projects\.venv\Lib\site-packages\fastapi\routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Projects\.venv\Lib\site-packages\fastapi\routing.py", line 212, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\Hunterjob\app.py", line 42, in api_jobs
+    for j in get_all_jobs():
+             ~~~~~~~~~~~~^^
+  File "C:\Projects\Hunterjob\database.py", line 53, in get_all_jobs
+    conn = get_conn()
+  File "C:\Projects\Hunterjob\database.py", line 8, in get_conn
+    conn = sqlite3.connect(DB_PATH)
+sqlite3.OperationalError: unable to open database file
+INFO:     Started server process [16012]
+INFO:     Waiting for application startup.
+=== Старт параллельного цикла сканирования HunterJob ===
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+[HH API Ошибка | Python разработчик]: HTTP Error 406: Not Acceptable
+[HH API Ошибка | Junior Python]: HTTP Error 406: Not Acceptable
+[HH API Ошибка | парсинг данных]: HTTP Error 406: Not Acceptable
+[HH API Ошибка | Wildberries API]: HTTP Error 406: Not Acceptable
+[HH API Ошибка | Ozon API]: HTTP Error 406: Not Acceptable
+INFO:     127.0.0.1:64313 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64313 - "GET /mini.js?v=7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64313 - "GET /api/jobs HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Projects\.venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 401, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self.scope, self.receive, self.send
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Projects\.venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\.venv\Lib\site-packages\fastapi\applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\applications.py", line 113, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\middleware\errors.py", line 187, in __call__
+    raise exc
+  File "C:\Projects\.venv\Lib\site-packages\starlette\middleware\errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Projects\.venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Projects\.venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Projects\.venv\Lib\site-packages\fastapi\routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Projects\.venv\Lib\site-packages\fastapi\routing.py", line 212, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\Hunterjob\app.py", line 42, in api_jobs
+    for j in get_all_jobs():
+             ~~~~~~~~~~~~^^
+  File "C:\Projects\Hunterjob\database.py", line 53, in get_all_jobs
+    conn = get_conn()
+  File "C:\Projects\Hunterjob\database.py", line 8, in get_conn
+    conn = sqlite3.connect(DB_PATH)
+sqlite3.OperationalError: unable to open database file
+[HH API Ошибка | Telegram бот Python]: HTTP Error 406: Not Acceptable
+[RSS Ошибка | FL.ru]: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1147)>
+INFO:     127.0.0.1:64314 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64314 - "GET /mini.js?v=7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64314 - "GET /api/jobs HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Projects\.venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 401, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self.scope, self.receive, self.send
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Projects\.venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\.venv\Lib\site-packages\fastapi\applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\applications.py", line 113, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\middleware\errors.py", line 187, in __call__
+    raise exc
+  File "C:\Projects\.venv\Lib\site-packages\starlette\middleware\errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Projects\.venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Projects\.venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Projects\.venv\Lib\site-packages\starlette\routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Projects\.venv\Lib\site-packages\fastapi\routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Projects\.venv\Lib\site-packages\fastapi\routing.py", line 212, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\Hunterjob\app.py", line 42, in api_jobs
+    for j in get_all_jobs():
+             ~~~~~~~~~~~~^^
+  File "C:\Projects\Hunterjob\database.py", line 53, in get_all_jobs
+    conn = get_conn()
+  File "C:\Projects\Hunterjob\database.py", line 8, in get_conn
+    conn = sqlite3.connect(DB_PATH)
+sqlite3.OperationalError: unable to open database file
+[RSS Ошибка | Habr Freelance]: not well-formed (invalid token): line 112, column 71
+[Legal RU API/RSS] Добавлено новых вакансий/заказов: 0
+[Kwork] Найдено проектов в IT: 12
+[Kwork Ошибка]: unable to open database file
+[HH | Python разработчик | стр.1] Найдено карточек: 100
+[FL.ru Ошибка]: unable to open database file
+[HH Ошибка | Python разработчик]: unable to open database file
+[HH | Junior Python | стр.1] Найдено карточек: 13
+[HH Ошибка | Junior Python]: unable to open database file
+[Habr Career] Найдено вакансий: 0
+[HH | парсинг данных | стр.1] Найдено карточек: 11
+[HH Ошибка | парсинг данных]: unable to open database file
+[HH | Wildberries API | стр.1] Найдено карточек: 30
+[HH Ошибка | Wildberries API]: unable to open database file
+[HH | Ozon API | стр.1] Найдено карточек: 28
+[HH Ошибка | Ozon API]: unable to open database file
+[HH | Telegram бот Python | стр.1] Найдено карточек: 12
+[HH Ошибка | Telegram бот Python]: unable to open database file
+[HH | автоматизация Python | стр.1] Найдено карточек: 100
+[HH Ошибка | автоматизация Python]: unable to open database file
+[HH | интеграция API | стр.1] Найдено карточек: 100
+[HH Ошибка | интеграция API]: unable to open database file
+[HH | FastAPI | стр.1] Найдено карточек: 22
+[HH Ошибка | FastAPI]: unable to open database file
+[RemoteOK Ошибка]: The read operation timed out
+[Remotive Ошибка]: HTTP Error 403: Forbidden
+[Arbeitnow Ошибка]: HTTP Error 403: Forbidden
+[WeWorkRemotely Ошибка]: no element found: line 1, column 0
+[International] Добавлено зарубежных вакансий: 0
+=== Цикл завершён. Пауза 1800 сек. ===
+INFO:     Started server process [9596]
+INFO:     Waiting for application startup.
+=== Старт параллельного цикла сканирования HunterJob ===
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+[HH API Ошибка | Python разработчик]: HTTP Error 406: Not Acceptable
+[HH API Ошибка | Junior Python]: HTTP Error 406: Not Acceptable
+[HH API Ошибка | парсинг данных]: HTTP Error 406: Not Acceptable
+[HH API Ошибка | Wildberries API]: HTTP Error 406: Not Acceptable
+[HH API Ошибка | Ozon API]: HTTP Error 406: Not Acceptable
+[HH API Ошибка | Telegram бот Python]: HTTP Error 406: Not Acceptable
+[RSS Ошибка | FL.ru]: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1147)>
+[Kwork] Найдено проектов в IT: 12
+[Kwork] Новый заказ: Конфигуратор композитных купелей для сайта с телеграм
+[RSS Ошибка | Habr Freelance]: not well-formed (invalid token): line 112, column 71
+[Legal RU API/RSS] Добавлено новых вакансий/заказов: 0
+[HH | Python разработчик | стр.1] Найдено карточек: 100
+[FL.ru] Новый заказ: Интеграция amoCRM с ИИ через API и МСР
+[Kwork] Новый заказ: Сделать доработки на ларавел сайте
+[HH] Подходящая: Technical Specialist / Технический специалист / Разработчик
+[FL.ru] Новый заказ: 3D-художник по материалам: доработка сканов тканей
+[Habr Career] Найдено вакансий: 0
+[Kwork] Новый заказ: Создать на сайте новые разделы
+INFO:     127.0.0.1:65500 - "GET / HTTP/1.1" 200 OK
+[FL.ru] Новый заказ: Парсинг данных конкурентов
+INFO:     127.0.0.1:65500 - "GET /mini.js?v=7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65500 - "GET /api/jobs HTTP/1.1" 200 OK
+[Kwork] Новый заказ: Подключить парсер через API к сайту WordPress
+INFO:     127.0.0.1:65501 - "GET /api/jobs HTTP/1.1" 200 OK
+[HH] Подходящая: Fullstack-разработчик (Java + React), middle
+[AI Ошибка]: WAF Сбербанка заблокировал OAuth-запрос
+INFO:     127.0.0.1:65500 - "POST /api/analyze HTTP/1.1" 200 OK
+[Kwork] Новый заказ: Пропуск заказов для таксометра
+[AI Ошибка]: WAF Сбербанка заблокировал OAuth-запрос
+INFO:     127.0.0.1:65501 - "POST /api/analyze HTTP/1.1" 200 OK
+[FL.ru] Новый заказ: Создание цифрового AI-двойника
+INFO:     127.0.0.1:65501 - "GET /api/jobs HTTP/1.1" 200 OK
+[Kwork] Новый заказ: Обновление темы и внесение изменений на сайт
+[FL.ru] Новый заказ: Разработка AI-SaaS (RAG) «под ключ»: (Dify + Claude API + Web + Stripe/ЮKassa)
+[AI Ошибка]: WAF Сбербанка заблокировал OAuth-запрос
+INFO:     127.0.0.1:65501 - "POST /api/analyze HTTP/1.1" 200 OK
+[Kwork] Новый заказ: Продлить и настроить домен в зоне .ru
+[FL.ru] Новый заказ: Решить проблему индексации сайта на python
+[Kwork] Новый заказ: Создать Магазин приложений типа rustore.ru
+[HH] Подходящая: Java-разработчик (ученик)
+[Kwork] Новый заказ: Создать видеомедиаплатфорформа
+[HH] Подходящая: Python backend-разработчик (AI voice agents)
+[FL.ru] Новый заказ: Маркетинговая упаковка B2B SaaS-продукта и разработка продающего лендинга
+[Kwork] Новый заказ: Настройка VPS
+[HH] Подходящая: Fullstack-разработчик / AI-разработчик (ИИ-агенты и автоматизация бизнеса)
+INFO:     127.0.0.1:49365 - "GET /api/jobs HTTP/1.1" 200 OK
+[Kwork] Новый заказ: Создать сервис-приложение просмотра видео
+[HH] Подходящая: Разработчик ИИ-агентов / Специалист по автоматизации бизнес-процессов
+[AI Ошибка]: WAF Сбербанка заблокировал OAuth-запрос
+INFO:     127.0.0.1:49365 - "POST /api/analyze HTTP/1.1" 200 OK
+[FL.ru] Новый заказ: Запуск и ведение email-рассылки
+[Kwork] Новый заказ: Создать игру/игры
+[HH] Подходящая: Python разработчик
+[FL.ru] Новый заказ: Логист-Бот WBLogistics
+[HH] Подходящая: Инженер по автоматизированному тестированию (Python/Mobile)
+[FL.ru] Новый заказ: Интеграция телефонии с CRM
+[HH] Подходящая: Python/backend разработчик
+[FL.ru] Новый заказ: Разработка сайта
+[HH] Подходящая: R&D Python-разработчик (Автоматизация / Фермы / Anti-Fraud)
+[FL.ru] Новый заказ: Разработка ИТ-проекта ВУЗ
+[HH] Подходящая: Java-разработчик (ученик)
+[FL.ru] Новый заказ: Разовая работа с графикой (иконсет для приложения)
+INFO:     127.0.0.1:49804 - "GET /api/jobs HTTP/1.1" 200 OK
+[HH] Подходящая: AI-разработчик / Vibe Coding Developer (Junior)
+[RemoteOK Ошибка]: The read operation timed out
+[FL.ru] Проверено проектов: 47, добавлено: 13
+[HH] Подходящая: Разработчик аналитических систем планирования и бюджетирования
+[AI Ошибка]: WAF Сбербанка заблокировал OAuth-запрос
+INFO:     127.0.0.1:49804 - "POST /api/analyze HTTP/1.1" 200 OK
+[HH] Подходящая: Веб-разработчик
+[HH] Подходящая: AI - разработчик
+[HH] Подходящая: Java-разработчик (ученик)
+[HH] Подходящая: QA Automation Engineer (Python)
+[HH] Подходящая: Full-stack разработчик - Junior+ / начинающий Middle
+[HH] Подходящая: Инженер по автоматизации (Go/Python/Java)
+[HH] Подходящая: Fullstack-разработчик (AI-first, vibe coding)
+[HH] Подходящая: Python-разработчик (ITSM, Frappe Framework)
+[Remotive Ошибка]: HTTP Error 403: Forbidden
+[HH] Подходящая: Vibe Coder / AI Product Developer
+[HH] Подходящая: Java-разработчик (ученик)
+[HH] Подходящая: Младший разработчик
+INFO:     127.0.0.1:49992 - "GET /api/jobs HTTP/1.1" 200 OK
+[HH] Подходящая: AI-разработчик / инженер по автоматизации (Claude Code)
+[HH] Подходящая: Founding AI Product Engineer / Первый AI-разработчик компании
+[AI Ошибка]: WAF Сбербанка заблокировал OAuth-запрос
+INFO:     127.0.0.1:49992 - "POST /api/analyze HTTP/1.1" 200 OK
+[HH] Подходящая: Python-разработчик AI-сервисов (LLM / RAG)
+[HH] Подходящая: Java-разработчик (ученик)
+[HH] Подходящая: Python / AI-разработчик (Ozon, Wildberries, автоматизация)
+[Arbeitnow Ошибка]: HTTP Error 403: Forbidden
+[HH] Подходящая: Вайбкодер / AI-разработчик для автоматизации бизнеса
+[HH] Подходящая: Разработчик (аналитик, моделлер) Optimacros
+[WeWorkRemotely Ошибка]: no element found: line 1, column 0
+[International] Добавлено зарубежных вакансий: 0
+[HH] Подходящая: Python-разработчик (Airflow) — стажёр / junior
+[HH] Подходящая: Fullstack-разработчик (разработка с ИИ-ассистентами)
+[HH] Подходящая: Автор студенческих работ по направлению «Программирование»
+[HH] Подходящая: Java-разработчик (ученик)
+[HH] Подходящая: Python-разработчик (Middle)
+INFO:     127.0.0.1:50162 - "GET /api/jobs HTTP/1.1" 200 OK
+[HH] Подходящая: Разработчик RPA
+[HH] Подходящая: Backend-разработчик
+[HH] Подходящая: Инженер-разработчик (Python, Linux, LLM)
+[AI Ошибка]: WAF Сбербанка заблокировал OAuth-запрос
+INFO:     127.0.0.1:50162 - "POST /api/analyze HTTP/1.1" 200 OK
+[HH] Подходящая: Инженер внедрения (работа с клиентами)
+[HH] Подходящая: Java-разработчик (ученик)
+[HH] Подходящая: Разработчик python
+[HH] Подходящая: Junior AI Product Engineer (Agentic AI)/Программист мультиагентных систем
+[HH] Подходящая: Алгоритмический трейдер / Quant-разработчик
+[HH] Подходящая: Backend-разработчик (Python | FastAPI)
+[HH] Подходящая: Java-разработчик (ученик)
+[HH] Подходящая: RPA-разработчик
+[HH] Подходящая: Антифрод-аналитик (антибот)
+[HH] Подходящая: Программист C++ /Qt
+INFO:     127.0.0.1:50325 - "GET /api/jobs HTTP/1.1" 200 OK
+[HH] Подходящая: ETL-разработчик / Data Integration Engineer / Разработчик интеграций/Datareon
+[HH] Подходящая: Java-разработчик (ученик)
+[AI Ошибка]: WAF Сбербанка заблокировал OAuth-запрос
+INFO:     127.0.0.1:50325 - "POST /api/analyze HTTP/1.1" 200 OK
+[HH] Подходящая: AI-контент-креатор / Специалист по созданию контента с нейросетями
+[HH] Подходящая: IT-специалист / Web-разработчик со знанием нейросетей
+[HH] Подходящая: Инженер по безопасной разработке
+[HH | Python разработчик | стр.2] Найдено карточек: 12
+[HH] Подходящая: Инженер по тестированию (Python / API) / QA Engineer
+[HH] Подходящая: Embedded Linux разработчик, Raspberry Pi (Middle / Middle+) outstaff
+[HH] Подходящая: Java-разработчик (ученик)
+[HH] Подходящая: Разработчик бота
+[HH] Подходящая: Python Developer (Middle)
+[HH] Подходящая: Разработчик бота для записи в визовые центры
+INFO:     127.0.0.1:50504 - "GET /api/jobs HTTP/1.1" 200 OK
+[HH] Подходящая: Разработчик Python / C++
+[HH] Подходящая: Разработчик ИИ-агентов (AI Agents / Multi-Agent Systems)
+[AI Ошибка]: WAF Сбербанка заблокировал OAuth-запрос
+INFO:     127.0.0.1:50504 - "POST /api/analyze HTTP/1.1" 200 OK
+[HH | Python разработчик | стр.3] Найдено карточек: 0
+[HH | Junior Python | стр.1] Найдено карточек: 13
+[HH] Подходящая: Junior Software Development Engineer in Test (Quality & AI focus)
+[HH] Подходящая: SEO-специалист (junior/junior+) в AI-first агентство
+[HH] Подходящая: Junior AI Product Manager / AI-продакт
+[HH | Junior Python | стр.2] Найдено карточек: 0
+[HH | парсинг данных | стр.1] Найдено карточек: 11
+[HH] Подходящая: Разработчик по парсингу
+[HH] Подходящая: Email/CRM-маркетолог (аутрич)
+[HH] Подходящая: AI-инженер для SEO-контентной системы
+INFO:     127.0.0.1:50710 - "GET /api/jobs HTTP/1.1" 200 OK
+[HH] Подходящая: AI-специалист (Windows, чат-боты, оцифровка данных)
+[HH] Подходящая: Стажер/web-разработчик (программист)
+[AI Ошибка]: WAF Сбербанка заблокировал OAuth-запрос
+INFO:     127.0.0.1:50710 - "POST /api/analyze HTTP/1.1" 200 OK
+[HH | парсинг данных | стр.2] Найдено карточек: 0
+[HH | Wildberries API | стр.1] Найдено карточек: 30
+[HH] Подходящая: AI Product Builder
+[HH] Подходящая: Разработчик сервиса аналитики (Next.js / TypeScript)
+[HH] Подходящая: Разработчик внутренних инструментов (вайбкодер)
+[HH | Wildberries API | стр.2] Найдено карточек: 0
+[HH | Ozon API | стр.1] Найдено карточек: 28
+[HH] Подходящая: Продуктовый аналитик, Группа аналитики мобильных приложений "Ozon Job"
+[HH] Подходящая: Инженер по автоматизации тестирования, Python, API, Ozon Bank
+[HH | Ozon API | стр.2] Найдено карточек: 0
+[HH | Telegram бот Python | стр.1] Найдено карточек: 12
+[HH | Telegram бот Python | стр.2] Найдено карточек: 0
+INFO:     127.0.0.1:50985 - "GET /api/jobs HTTP/1.1" 200 OK
+[HH | автоматизация Python | стр.1] Найдено карточек: 100
+[HH] Подходящая: Тестировщик ПО (C/C++, Python, Bash, Linux)
+[HH] Подходящая: Операционный аналитик (данные, KPI, автоматизация контроля качества)
+[AI Ошибка]: WAF Сбербанка заблокировал OAuth-запрос
+INFO:     127.0.0.1:50985 - "POST /api/analyze HTTP/1.1" 200 OK
+[HH] Подходящая: Middle Backend Developer (Python)
+[HH] Подходящая: AI-универсалист
+[HH] Подходящая: Middle Data Scientist, NLP, Ozon Банк
+[HH] Подходящая: AI Project Manager (Vibe coding)
+[HH | автоматизация Python | стр.2] Найдено карточек: 68
+[HH] Подходящая: Программист АСУ ТП
+[HH] Подходящая: Младший инженер по внедрению и интеграциям (Python, ИИ-агенты)
+[HH] Подходящая: Middle Data Scientist, NLP, Ozon Банк
+[HH] Подходящая: Специалист по автоматизации бизнес-процессов с применением ИИ (AI-специалист)
+[HH] Подходящая: Специалист по внедрению AI
+[HH] Подходящая: Вайбкодер / AI - программист
+INFO:     127.0.0.1:51192 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51202 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51192 - "GET /mini.js?v=7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51192 - "GET /api/jobs HTTP/1.1" 200 OK
+[HH] Подходящая: Программист C#/.NET (R&D, алгоритмы)
+[AI Ошибка]: WAF Сбербанка заблокировал OAuth-запрос
+[AI Ошибка]: WAF Сбербанка заблокировал OAuth-запрос
+INFO:     127.0.0.1:51192 - "POST /api/analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51192 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51248 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51254 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51257 - "GET /api/jobs HTTP/1.1" 200 OK
+[HH | автоматизация Python | стр.3] Найдено карточек: 0
+[AI Ошибка]: WAF Сбербанка заблокировал OAuth-запрос
+INFO:     127.0.0.1:51192 - "POST /api/analyze HTTP/1.1" 200 OK
+[AI Ошибка]: WAF Сбербанка заблокировал OAuth-запрос
+INFO:     127.0.0.1:51248 - "POST /api/analyze HTTP/1.1" 200 OK
+[HH | интеграция API | стр.1] Найдено карточек: 100
+[AI Ошибка]: WAF Сбербанка заблокировал OAuth-запрос
+INFO:     127.0.0.1:51254 - "POST /api/analyze HTTP/1.1" 200 OK
+[HH] Подходящая: Разработчик Bitrix
+[AI Ошибка]: WAF Сбербанка заблокировал OAuth-запрос
+INFO:     127.0.0.1:51257 - "POST /api/analyze HTTP/1.1" 200 OK
+[HH] Подходящая: Разработчик Битрикс24 (коробочная версия)
+[HH] Подходящая: Fullstack-разработчик
+[HH] Подходящая: Партнёр компании по автоматизации процессов на базе AI
+[HH] Подходящая: Middle GenAI Developer (.NET / RAG / AI Agents)
+[HH] Подходящая: AI Automation Engineer (Инженер по AI-автоматизации)
+[HH] Подходящая: Технический специалист по работе с Senler (бот, рассылки, автоматизация)
+[HH] Подходящая: Backend-разработчик
+[HH] Подходящая: Специалист по безопасной разработке (AppSec)
+INFO:     127.0.0.1:51383 - "GET /api/jobs HTTP/1.1" 200 OK
+[HH] Подходящая: Веб Разработчик-Программист (WordPress, Shopify)
+[HH] Подходящая: Java Backend-разработчик (Middle / Middle+)
+[AI Ошибка]: WAF Сбербанка заблокировал OAuth-запрос
+INFO:     127.0.0.1:51383 - "POST /api/analyze HTTP/1.1" 200 OK
+[HH] Подходящая: Drupal-разработчик (D11)
+[HH] Подходящая: Разработчик Grapes NTA
+[HH] Подходящая: Ведущий AI-разработчик / Vibe Coding Developer
+[HH] Подходящая: AI Agent Specialist
+[HH] Подходящая: Разработчик кассовых интеграций
+[HH] Подходящая: Middle/Middle+ C# Разработчик
+[HH] Подходящая: Системный аналитик (API-интеграции с партнёрами)
+[HH] Подходящая: Бизнес-аналитик  (AI, Low-code, автоматизация)
+[HH] Подходящая: Специалист по AI-автоматизации
+[HH] Подходящая: Специалист по AI-автоматизации (контент-завод)
+INFO:     127.0.0.1:51556 - "GET /api/jobs HTTP/1.1" 200 OK
+[HH] Подходящая: AI-разработчик внутренних сервисов / AI-автоматизатор
+[AI Ошибка]: WAF Сбербанка заблокировал OAuth-запрос
+INFO:     127.0.0.1:51556 - "POST /api/analyze HTTP/1.1" 200 OK
+[HH | интеграция API | стр.2] Найдено карточек: 100
+[HH] Подходящая: Unreal Engine Developer (UE5) — разработка интерактивного 3D-конфигуратора недвижимости
+[HH] Подходящая: Операционный Fullstack-разработчик (React / Node.js, AI-инструменты)
+[HH] Подходящая: Оперативный Fullstack-разработчик (React / Node.js, AI-инструменты)
+[HH] Подходящая: Программист
+[HH] Подходящая: AI Automation Engineer / Специалист по AI-автоматизации бизнес-процессов
+[HH] Подходящая: Инженер-проектировщик АСУЗ/АСУД и слаботочных сетей
+[HH] Подходящая: Разработчик BPMSoft (Middle)
+[HH] Подходящая: Разработчик Битрикс24
+[HH] Подходящая: Ведущий специалист по внедрению ИИ и автоматизации бизнес-процессов/AI-интегратор
+[HH] Подходящая: Разработчик Flutter (Middle)
+INFO:     Started server process [17236]
+INFO:     Waiting for application startup.
+=== Старт параллельного цикла сканирования HunterJob ===
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+[HH API Ошибка | Python разработчик]: HTTP Error 406: Not Acceptable
+[HH API Ошибка | Junior Python]: HTTP Error 406: Not Acceptable
+[Kwork] Найдено проектов в IT: 12
+[Kwork] Новый заказ: Консультация по SaleBot/Getcourse и Codex/Клод Код
+INFO:     127.0.0.1:51937 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51937 - "GET /mini.js?v=7 HTTP/1.1" 200 OK
+[HH | Python разработчик | стр.1] Найдено карточек: 100
+INFO:     127.0.0.1:51937 - "GET /api/jobs HTTP/1.1" 200 OK
+[FL.ru] Новый заказ: ИИ специалист по работе с документами.
+[FL.ru] Проверено проектов: 47, добавлено: 1
+[AI Ошибка]: WAF Сбербанка заблокировал OAuth-запрос
+INFO:     127.0.0.1:51937 - "POST /api/analyze HTTP/1.1" 200 OK
+[Habr Career] Найдено вакансий: 0
+[HH | Python разработчик | стр.2] Найдено карточек: 12
+[HH | Python разработчик | стр.3] Найдено карточек: 0
+[HH API Ошибка | парсинг данных]: <urlopen error timed out>
+[HH API Ошибка | Wildberries API]: HTTP Error 406: Not Acceptable
+[HH | Junior Python | стр.1] Найдено карточек: 13
+[HH | Junior Python | стр.2] Найдено карточек: 0
+[HH | парсинг данных | стр.1] Найдено карточек: 11
+[HH | парсинг данных | стр.2] Найдено карточек: 0
+[HH | Wildberries API | стр.1] Найдено карточек: 30
+INFO:     127.0.0.1:51938 - "GET /api/jobs HTTP/1.1" 200 OK
+[HH | Wildberries API | стр.2] Найдено карточек: 0
+[HH API Ошибка | Ozon API]: <urlopen error timed out>
+[HH API Ошибка | Telegram бот Python]: HTTP Error 406: Not Acceptable
+[HH | Ozon API | стр.1] Найдено карточек: 28
+[RSS Ошибка | FL.ru]: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1147)>
+[RSS Ошибка | Habr Freelance]: not well-formed (invalid token): line 112, column 71
+[Legal RU API/RSS] Добавлено новых вакансий/заказов: 0
+[HH | Ozon API | стр.2] Найдено карточек: 0
+[HH | Telegram бот Python | стр.1] Найдено карточек: 12
+[HH | Telegram бот Python | стр.2] Найдено карточек: 0
+[HH | автоматизация Python | стр.1] Найдено карточек: 100
+[HH | автоматизация Python | стр.2] Найдено карточек: 68
+[HH | автоматизация Python | стр.3] Найдено карточек: 0
+INFO:     127.0.0.1:52440 - "GET /api/jobs HTTP/1.1" 200 OK
+[HH | интеграция API | стр.1] Найдено карточек: 100
+[HH | интеграция API | стр.2] Найдено карточек: 100
+[HH] Подходящая: Full-stack разработчик (TypeScript)
+[RemoteOK Ошибка]: The read operation timed out
+[HH] Подходящая: AI Developer: Chatbots / Web
+[HH | интеграция API | стр.3] Найдено карточек: 1
+[HH | FastAPI | стр.1] Найдено карточек: 22
+[HH] Подходящая: Автор студенческих работ (программирование)
+[HH] Подходящая: AI Agent Engineer (NLP/LLM)
+[HH] Подходящая: Python Backend Developer
+[Remotive Ошибка]: HTTP Error 403: Forbidden
+INFO:     127.0.0.1:52856 - "GET /api/jobs HTTP/1.1" 200 OK
+[AI Ошибка]: WAF Сбербанка заблокировал OAuth-запрос
+INFO:     127.0.0.1:52856 - "POST /api/analyze HTTP/1.1" 200 OK
+[HH | FastAPI | стр.2] Найдено карточек: 0
+[Arbeitnow Ошибка]: HTTP Error 403: Forbidden
+[WeWorkRemotely Ошибка]: no element found: line 1, column 0
+[International] Добавлено зарубежных вакансий: 0
+=== Цикл завершён. Пауза 1800 сек. ===
+INFO:     127.0.0.1:53093 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53250 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     Started server process [16796]
+INFO:     Waiting for application startup.
+=== Старт параллельного цикла сканирования HunterJob ===
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+[HH API Ошибка | Python разработчик]: HTTP Error 406: Not Acceptable
+[HH API Ошибка | Junior Python]: HTTP Error 406: Not Acceptable
+[HH API Ошибка | парсинг данных]: HTTP Error 406: Not Acceptable
+[HH API Ошибка | Wildberries API]: HTTP Error 406: Not Acceptable
+[HH API Ошибка | Ozon API]: HTTP Error 406: Not Acceptable
+[HH API Ошибка | Telegram бот Python]: HTTP Error 406: Not Acceptable
+[RSS Ошибка | FL.ru]: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1147)>
+[Kwork] Найдено проектов в IT: 12
+[HH | Python разработчик | стр.1] Найдено карточек: 20
+[RSS Ошибка | Habr Freelance]: not well-formed (invalid token): line 112, column 71
+[Legal RU API/RSS] Добавлено новых вакансий/заказов: 0
+[FL.ru] Проверено проектов: 47, добавлено: 0
+[Habr Career] Найдено вакансий: 0
+[HH | Python разработчик | стр.2] Найдено карточек: 12
+INFO:     127.0.0.1:53735 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53735 - "GET /mini.js?v=7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53735 - "GET /api/jobs HTTP/1.1" 200 OK
+[HH | Python разработчик | стр.3] Найдено карточек: 0
+INFO:     127.0.0.1:53736 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53736 - "GET /mini.js?v=7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53736 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53788 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53788 - "GET /mini.js?v=7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53788 - "GET /api/jobs HTTP/1.1" 200 OK
+[AI Ошибка]: WAF Сбербанка заблокировал OAuth-запрос
+INFO:     127.0.0.1:53802 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53802 - "GET /mini.js?v=7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53802 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53803 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:53802 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53802 - "GET /mini.js?v=7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53802 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53806 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:53802 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53802 - "GET /mini.js?v=7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53802 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53812 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:53802 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53802 - "GET /mini.js?v=7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53802 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53814 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:53802 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53802 - "GET /mini.js?v=7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53802 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53816 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:53802 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53802 - "GET /mini.js?v=7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53802 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53819 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:53819 - "GET / HTTP/1.1" 200 OK
+[HH | Junior Python | стр.1] Найдено карточек: 13
+INFO:     127.0.0.1:53819 - "GET /mini.js?v=7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53819 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53823 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:53819 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53819 - "GET /mini.js?v=7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53819 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53830 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:53830 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53830 - "GET /mini.js?v=7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53830 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53838 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:53830 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53830 - "GET /mini.js?v=7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53830 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53841 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:53830 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53830 - "GET /mini.js?v=7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53830 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53844 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+[AI Ошибка]: WAF Сбербанка заблокировал OAuth-запрос
+INFO:     127.0.0.1:53830 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53830 - "GET /mini.js?v=7 HTTP/1.1" 200 OK
+[AI Ошибка]: WAF Сбербанка заблокировал OAuth-запрос
+INFO:     127.0.0.1:53830 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53850 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:53850 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53850 - "GET /mini.js?v=7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53850 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53853 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+[AI Ошибка]: WAF Сбербанка заблокировал OAuth-запрос
+[AI Ошибка]: WAF Сбербанка заблокировал OAuth-запрос
+[AI Ошибка]: WAF Сбербанка заблокировал OAuth-запрос
+[AI Ошибка]: WAF Сбербанка заблокировал OAuth-запрос
+[AI Ошибка]: WAF Сбербанка заблокировал OAuth-запрос
+[HH | Junior Python | стр.2] Найдено карточек: 0
+[AI Ошибка]: WAF Сбербанка заблокировал OAuth-запрос
+[AI Ошибка]: WAF Сбербанка заблокировал OAuth-запрос
+[AI Ошибка]: WAF Сбербанка заблокировал OAuth-запрос
+[AI Ошибка]: WAF Сбербанка заблокировал OAuth-запрос
+[AI Ошибка]: WAF Сбербанка заблокировал OAuth-запрос
+INFO:     127.0.0.1:53853 - "POST /api/analyze HTTP/1.1" 200 OK
+[AI Ошибка]: WAF Сбербанка заблокировал OAuth-запрос
+[AI Ошибка]: WAF Сбербанка заблокировал OAuth-запрос
+[HH | парсинг данных | стр.1] Найдено карточек: 11
+[AI Ошибка]: WAF Сбербанка заблокировал OAuth-запрос
+[HH | парсинг данных | стр.2] Найдено карточек: 0
+[HH | Wildberries API | стр.1] Найдено карточек: 30
+[HH | Wildberries API | стр.2] Найдено карточек: 0
+[HH | Ozon API | стр.1] Найдено карточек: 28
+[HH | Ozon API | стр.2] Найдено карточек: 0
+[HH | Telegram бот Python | стр.1] Найдено карточек: 12
+[HH | Telegram бот Python | стр.2] Найдено карточек: 0
+[HH | автоматизация Python | стр.1] Найдено карточек: 100
+INFO:     127.0.0.1:54050 - "GET /api/jobs HTTP/1.1" 200 OK
+[HH | автоматизация Python | стр.2] Найдено карточек: 67
+[HH | автоматизация Python | стр.3] Найдено карточек: 0
+[HH | интеграция API | стр.1] Найдено карточек: 100
+[HH | интеграция API | стр.2] Найдено карточек: 100
+[HH | интеграция API | стр.3] Найдено карточек: 0
+[RemoteOK Ошибка]: The read operation timed out
+[HH | FastAPI | стр.1] Найдено карточек: 22
+INFO:     127.0.0.1:54262 - "GET /api/jobs HTTP/1.1" 200 OK
+[HH | FastAPI | стр.2] Найдено карточек: 0
+[Remotive Ошибка]: HTTP Error 403: Forbidden
+[Arbeitnow Ошибка]: HTTP Error 403: Forbidden
+[WeWorkRemotely Ошибка]: no element found: line 1, column 0
+[International] Добавлено зарубежных вакансий: 0
+=== Цикл завершён. Пауза 1800 сек. ===
+INFO:     127.0.0.1:54434 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54605 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54764 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54969 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55262 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55454 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55617 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55779 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55945 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56120 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56291 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56446 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56608 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56778 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56956 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57129 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57294 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57490 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57663 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57912 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58102 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58321 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58519 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58681 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58848 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59010 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59173 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59335 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59497 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59668 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59833 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59996 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60168 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60337 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60531 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60689 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60849 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61012 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61187 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61345 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61516 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61731 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61918 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62106 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62285 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62482 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62669 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62915 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62991 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62991 - "GET /mini.js?v=7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62991 - "GET /api/jobs HTTP/1.1" 200 OK
+[AI Ошибка]: WAF Сбербанка заблокировал OAuth-запрос
+INFO:     127.0.0.1:62991 - "POST /api/analyze HTTP/1.1" 200 OK
+[AI Ошибка]: WAF Сбербанка заблокировал OAuth-запрос
+INFO:     127.0.0.1:62991 - "POST /api/analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62992 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63334 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63564 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63752 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63926 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64179 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64439 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64682 - "GET /api/jobs HTTP/1.1" 200 OK
