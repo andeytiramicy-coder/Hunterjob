@@ -40,7 +40,8 @@
 ### 1. Clone & Install Dependencies
 
 ```bash
-git clone https://github.comHunterjob.git
+git clone https://github.com/andeytiramicy-coder/Hunterjob.git
+Hunterjob.git
 cd Hunterjob
 python -m venv .venv
 .venv\Scripts\activate
