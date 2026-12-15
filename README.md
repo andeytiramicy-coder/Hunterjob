@@ -118,5 +118,6 @@ Hunterjob/
 ├── README_HUNTER.md
 ├── run.log
 ├── scraper.py
+├── techlead_finder.py
 └── update_gh_meta.py
 ```
