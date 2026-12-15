@@ -1,16 +1,27 @@
-# Hunterjob Aggregator
+# Hunterjob — Automated Job & Freelance Aggregator
 
-Automated job & freelance aggregator with multi-source API/RSS scrapers, deduplication, and web dashboard.
+![Stack](https://shields.ioPython-FastAPI-009688?logo=fastapi&logoColor=white) ![Type](https://shields.ioStorage-SQLite-003B57) ![Build](https://shields.iobuild-passing-brightgreen)
 
-![Stack](https://shields.ioPython-FastAPI-009688)
-![Module](https://shields.ioDatabase-SQLite-003B57)
+High-speed job aggregation service with multi-source API/RSS scrapers, deduplication, and interactive filtering UI.
 
-> ???? **English** | ???? [??????? ??????](README.ru.md)
+## Key Features
 
-## Quick Start (Python / FastAPI)
+- **Multi-Source Ingestion** — concurrent scrapers for remote tech boards and RSS feeds.
+- **Deduplication Engine** — URL and hash normalization inside SQLite.
+- **Web Dashboard** — instant keyword filtering and bookmark tracking.
+
+## System Architecture
+
+| Module | Responsibility |
+| :--- | :--- |
+| `app.py` | FastAPI endpoints and web dashboard server |
+| `database.py` | Indexed SQLite storage and duplicate prevention |
+| `parsers/` | Resilient HTTP/XML feed extractors |
+
+## Quick Start
 
 ```bash
-git clone https://github.comandeytiramicy-coder/Hunterjob.git
+git clone https://github.comHunterjob.git
 cd Hunterjob
 python app.py
 ```
